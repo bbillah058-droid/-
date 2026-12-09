@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>বাংলা সাহিত্য সংরক্ষণাগার — E-Reader</title>
+  <title>বাংলা সাহিত্য সংরক্ষণাগার — Modern E-Reader</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1187,9 +1187,11 @@
 
     .form-box input[type="text"],
     .form-box input[type="url"],
+    .form-box input[type="number"],
     .form-box textarea,
     .modal-box input[type="text"],
     .modal-box input[type="url"],
+    .modal-box input[type="number"],
     .modal-box textarea {
       width: 100%;
       padding: 12px 14px;
@@ -1220,9 +1222,11 @@
 
     .form-box input[type="text"]:focus,
     .form-box input[type="url"]:focus,
+    .form-box input[type="number"]:focus,
     .form-box textarea:focus,
     .modal-box input[type="text"]:focus,
     .modal-box input[type="url"]:focus,
+    .modal-box input[type="number"]:focus,
     .modal-box textarea:focus {
       outline: none;
       border-color: var(--primary-light);
@@ -1751,7 +1755,9 @@
     }
 
     .member-stats-badge {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       background-color: rgba(245, 158, 11, 0.14);
       border: 1px solid rgba(245, 158, 11, 0.38);
       color: var(--accent);
@@ -1759,16 +1765,13 @@
       padding: 4px 10px;
       border-radius: 8px;
       margin-top: 8px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .item-meta {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-      padding-left: 2px;
-      overflow-wrap: anywhere;
-      white-space: pre-line;
+    .member-stats-badge.multiple {
+      background-color: rgba(37, 99, 235, 0.14);
+      border-color: rgba(37, 99, 235, 0.38);
+      color: var(--primary);
     }
 
     .pagination-bar {
@@ -1873,7 +1876,7 @@
       justify-content: center;
       align-items: center;
       z-index: 1000;
-      padding: 12px;
+      padding: 10px;
     }
 
     .modal-box {
@@ -1891,16 +1894,28 @@
     }
 
     .modal-box.reader-modal {
-      max-width: 740px;
-      max-height: 94vh;
+      max-width: 780px;
+      max-height: 95vh;
       border-top: 4px solid var(--primary-light);
-      padding: 20px 18px;
+      padding: 16px 16px 20px;
       border-radius: 22px;
-      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.44);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.48);
+      position: relative;
+    }
+
+    .modal-box.reader-modal.focus-mode {
+      max-width: 860px;
+      padding: 18px 18px 22px;
+    }
+
+    .modal-box.reader-modal.focus-mode .reader-toolbar,
+    .modal-box.reader-modal.focus-mode .reader-meta-strip,
+    .modal-box.reader-modal.focus-mode .reader-toolbar-toggle-row {
+      display: none;
     }
 
     .modal-box.reader-modal.ereader-paper {
-      background: linear-gradient(180deg, #fcf7ea 0%, #f7efd9 100%);
+      background: linear-gradient(180deg, #fcf7ea 0%, #f6edd4 100%);
       color: #2c2114;
       border-top-color: #b45309;
     }
@@ -1910,7 +1925,7 @@
     }
 
     .modal-box.reader-modal.ereader-paper .reader-toolbar {
-      background: rgba(243, 234, 211, 0.85);
+      background: rgba(243, 234, 211, 0.9);
       border-color: #e2d3b0;
     }
 
@@ -1919,11 +1934,11 @@
       color: #1f170e;
       border: 1px solid #eadcc0;
       border-left: 5px solid #b45309;
-      box-shadow: 0 8px 24px rgba(120, 53, 15, 0.08), inset 0 0 30px rgba(245, 235, 214, 0.45);
+      box-shadow: 0 10px 28px rgba(120, 53, 15, 0.08), inset 0 0 36px rgba(245, 235, 214, 0.5);
     }
 
     .modal-box.reader-modal.ereader-paper .reader-note-card {
-      background: rgba(245, 236, 215, 0.7);
+      background: rgba(245, 236, 215, 0.78);
       border-color: #e2d3b0;
       color: #4a3822;
     }
@@ -1977,7 +1992,7 @@
       color: #f8fafc;
       border: 1px solid #25344f;
       border-left: 5px solid #38bdf8;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
     }
 
     .modal-box.reader-modal.ereader-night .reader-note-card {
@@ -2058,37 +2073,67 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .reader-top-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .reader-mode-pill {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(37, 99, 235, 0.14);
       color: var(--primary);
       border: 1px solid rgba(37, 99, 235, 0.28);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
+      white-space: nowrap;
     }
 
     .reader-read-time {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--text-muted);
       background: var(--soft-pill);
       padding: 3px 9px;
       border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .reader-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .reader-focus-btn {
+      background: var(--soft-pill);
+      color: var(--text-strong);
+      border: 1px solid var(--input-border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .reader-focus-btn.active {
+      background: var(--primary-light);
+      color: #ffffff;
+      border-color: var(--primary-light);
     }
 
     .reader-close-icon-btn {
@@ -2096,10 +2141,11 @@
       color: var(--text-strong);
       border: 1px solid var(--input-border);
       border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.8rem;
+      padding: 5px 11px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
@@ -2109,49 +2155,95 @@
       border-color: var(--danger);
     }
 
+    .reader-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+    }
+
     .reader-progress-track {
-      width: 100%;
+      flex: 1;
       height: 5px;
       border-radius: 999px;
       background: var(--soft-pill);
       overflow: hidden;
-      margin-bottom: 12px;
     }
 
     .reader-progress-fill {
       height: 100%;
-      width: 100%;
+      width: 0%;
       background: linear-gradient(90deg, var(--primary-light), var(--success-light), var(--accent));
       border-radius: 999px;
-      transition: width 0.25s ease;
+      transition: width 0.2s ease;
+    }
+
+    .reader-progress-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .reader-header-title {
       font-family: var(--font-serif-bn);
-      font-size: 1.24rem;
+      font-size: 1.12rem;
       font-weight: 700;
       line-height: 1.45;
-      margin: 4px 0 8px;
+      margin: 10px 0 6px;
       overflow-wrap: anywhere;
+    }
+
+    .reader-toolbar-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      margin-bottom: 8px;
+    }
+
+    .reader-toolbar-collapse-btn {
+      background: var(--soft-pill);
+      color: var(--text-strong);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .reader-toolbar-collapse-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
     }
 
     .reader-toolbar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
+      flex-direction: column;
       gap: 8px;
       background: var(--input-bg);
       border: 1px solid var(--input-border);
-      padding: 8px 12px;
-      border-radius: 13px;
-      margin: 10px 0 14px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin: 0 0 12px;
+    }
+
+    .reader-toolbar.collapsed {
+      display: none;
     }
 
     .reader-toolbar-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 6px;
     }
 
@@ -2159,6 +2251,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .font-controls {
@@ -2177,6 +2270,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
       transition: all 0.18s ease;
     }
 
@@ -2191,42 +2285,52 @@
       background: var(--quote-bg);
       border: 1px solid var(--border-color);
       border-left: 5px solid var(--success);
-      border-radius: 16px;
-      padding: 22px 20px;
-      margin: 8px 0 14px;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin: 4px 0 10px;
       position: relative;
       transition: all 0.2s ease;
     }
 
     .reader-quote-ornament {
       font-family: var(--font-serif-bn);
-      font-size: 2rem;
+      font-size: 1.65rem;
       line-height: 1;
-      opacity: 0.24;
+      opacity: 0.22;
       user-select: none;
       margin-bottom: 4px;
     }
 
     .reader-body-text {
       font-family: var(--font-serif-bn);
-      font-size: 1.24rem;
-      line-height: 2;
+      font-size: 1.26rem;
+      line-height: 2.08;
       font-weight: 500;
-      white-space: pre-line;
+      white-space: pre-wrap;
+      word-break: break-word;
       overflow-wrap: anywhere;
       letter-spacing: 0.01em;
-      transition: font-size 0.18s ease, line-height 0.18s ease;
+      transition: font-size 0.18s ease, line-height 0.18s ease, font-family 0.18s ease;
+    }
+
+    .reader-body-text.prose-mode {
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .reader-body-text.sans-font {
+      font-family: var(--font-sans-bn);
     }
 
     .reader-author-sig {
       margin-top: 14px;
-      padding-top: 10px;
+      padding-top: 8px;
       border-top: 1px dashed rgba(148, 163, 184, 0.35);
       text-align: right;
       font-family: var(--font-serif-bn);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      opacity: 0.88;
+      opacity: 0.9;
     }
 
     .reader-note-card {
@@ -2237,8 +2341,12 @@
       margin-top: 8px;
       font-size: 0.92rem;
       line-height: 1.65;
-      white-space: pre-line;
+      white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+
+    .reader-notes-hidden {
+      display: none;
     }
 
     .reader-step-nav {
@@ -2251,13 +2359,21 @@
       border-top: 1px dashed var(--input-border);
     }
 
+    .reader-step-nav .page-nav-btn {
+      white-space: nowrap;
+      padding: 7px 11px;
+      font-size: 0.8rem;
+    }
+
     .reader-step-counter {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-muted);
       background: var(--soft-pill);
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .password-input-wrap {
@@ -2325,8 +2441,9 @@
       .form-box { padding: 16px 14px; border-radius: 16px; }
       .item-card { padding: 15px 13px; border-radius: 14px; }
       .modal-box { padding: 16px; }
-      .modal-box.reader-modal { padding: 16px 14px; }
+      .modal-box.reader-modal { padding: 14px 12px 18px; border-radius: 18px; }
       .reader-book-page { padding: 16px 14px; }
+      .reader-step-nav .page-nav-btn { padding: 6px 9px; font-size: 0.76rem; }
       .card-footer-actions button { padding: 7px 10px; font-size: 0.8rem; }
       .backup-export-btn, .backup-import-btn { width: 100%; justify-content: center; }
       .smart-scroll-pill-wrap { right: 8px; }
@@ -2919,6 +3036,7 @@
     </div>
   </div>
 
+  <!-- আধুনিক E-Reader Modal -->
   <div id="readerModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="readerTitle" onclick="closeReaderModal()">
     <div id="readerModalBox" class="modal-box reader-modal" onclick="event.stopPropagation()">
       <div class="reader-top-bar">
@@ -2926,17 +3044,42 @@
           <span class="reader-mode-pill">📖 E-Reader</span>
           <span id="readerReadStats" class="reader-read-time">০ অক্ষর</span>
         </div>
-        <button type="button" class="reader-close-icon-btn" onclick="closeReaderModal()">✕ বন্ধ</button>
+        <div class="reader-top-actions">
+          <button type="button" id="readerNotesToggleBtn" class="reader-focus-btn active" onclick="toggleReaderNotesVisibility()" title="ব্যাখ্যা বা টীকা দেখান/লুকান">💡 ব্যাখ্যা</button>
+          <button type="button" id="readerFocusToggleBtn" class="reader-focus-btn" onclick="toggleReaderFocusMode()" title="ফোকাস পাঠ মোড">🎯 ফোকাস</button>
+          <button type="button" class="reader-close-icon-btn" onclick="closeReaderModal()">✕ বন্ধ</button>
+        </div>
       </div>
 
-      <div class="reader-progress-track" aria-hidden="true">
-        <div id="readerProgressFill" class="reader-progress-fill"></div>
+      <div id="readerBookPage" class="reader-book-page">
+        <div class="reader-quote-ornament" aria-hidden="true">❝</div>
+        <div id="readerText" class="reader-body-text"></div>
+        <div id="readerAuthorSig" class="reader-author-sig" style="display: none;"></div>
       </div>
 
-      <div id="readerBadges" class="card-top-badges"></div>
+      <div class="reader-progress-wrap" aria-hidden="true">
+        <div class="reader-progress-track">
+          <div id="readerProgressFill" class="reader-progress-fill"></div>
+        </div>
+        <span id="readerProgressPercent" class="reader-progress-label">০%</span>
+      </div>
+
       <h3 id="readerTitle" class="reader-header-title"></h3>
+      <div id="readerBadges" class="card-top-badges reader-meta-strip"></div>
 
-      <div class="reader-toolbar">
+      <div id="readerSupplementaryWrap">
+        <div id="readerEra"></div>
+        <div id="readerSource"></div>
+        <div id="readerNotes"></div>
+      </div>
+
+      <div class="reader-toolbar-toggle-row">
+        <button type="button" id="readerToolbarCollapseBtn" class="reader-toolbar-collapse-btn" onclick="toggleReaderToolbarCollapse()">
+          <span>🛠️ পাঠ সেটিংস দেখান</span>
+        </button>
+      </div>
+
+      <div id="readerToolbar" class="reader-toolbar collapsed">
         <div class="reader-toolbar-group">
           <span class="reader-toolbar-label">🔠 অক্ষর:</span>
           <div class="font-controls">
@@ -2944,6 +3087,24 @@
             <button type="button" id="fontMediumBtn" class="font-size-btn active" onclick="setReaderFontScale('medium')">A</button>
             <button type="button" id="fontLargeBtn" class="font-size-btn" onclick="setReaderFontScale('large')">A+</button>
             <button type="button" id="fontXLargeBtn" class="font-size-btn" onclick="setReaderFontScale('xlarge')">A++</button>
+          </div>
+        </div>
+
+        <div class="reader-toolbar-group">
+          <span class="reader-toolbar-label">🖋️ হরফ ও ধরণ:</span>
+          <div class="font-controls">
+            <button type="button" id="fontSerifBtn" class="font-size-btn active" onclick="setReaderFontFamily('serif')">সেরিফ</button>
+            <button type="button" id="fontSansBtn" class="font-size-btn" onclick="setReaderFontFamily('sans')">সানস</button>
+            <button type="button" id="proseAlignBtn" class="font-size-btn" onclick="toggleReaderProseAlignment()" title="বড় গল্পের জন্য জাস্টিফাইড প্যারাগ্রাফ">¶ প্যারাগ্রাফ</button>
+          </div>
+        </div>
+
+        <div class="reader-toolbar-group">
+          <span class="reader-toolbar-label">↕️ লাইন:</span>
+          <div class="font-controls">
+            <button type="button" id="lineTightBtn" class="font-size-btn" onclick="setReaderLineSpacing('tight')">১.৮</button>
+            <button type="button" id="lineNormalBtn" class="font-size-btn active" onclick="setReaderLineSpacing('normal')">২.০৫</button>
+            <button type="button" id="lineRelaxedBtn" class="font-size-btn" onclick="setReaderLineSpacing('relaxed')">২.৩</button>
           </div>
         </div>
 
@@ -2956,16 +3117,6 @@
           </div>
         </div>
       </div>
-
-      <div class="reader-book-page">
-        <div class="reader-quote-ornament" aria-hidden="true">❝</div>
-        <div id="readerText" class="reader-body-text"></div>
-        <div id="readerAuthorSig" class="reader-author-sig" style="display: none;"></div>
-      </div>
-
-      <div id="readerEra"></div>
-      <div id="readerSource"></div>
-      <div id="readerNotes"></div>
 
       <div id="readerStepNav" class="reader-step-nav">
         <button type="button" id="readerPrevEntryBtn" class="page-nav-btn" onclick="stepReaderEntry(-1)">← আগের লেখা</button>
@@ -3016,9 +3167,17 @@
         <input type="text" id="editItemSource" lang="bn" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="বই, পত্রিকা বা উৎস...">
       </div>
 
-      <div class="field-block" style="margin-bottom: 8px;">
+      <div class="field-block">
         <label class="field-label" for="editItemNote">📝 অর্থ, ব্যাখ্যা বা সংগ্রাহকের নাম</label>
         <input type="text" id="editItemNote" lang="bn" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="ব্যাখ্যা বা সংগ্রাহকের নাম...">
+      </div>
+
+      <div class="field-block" style="margin-bottom: 8px;">
+        <label class="field-label" for="editItemCount">
+          <span>👥 কতজন জমা দিয়েছেন (সংরক্ষণ সংখ্যা)</span>
+          <span class="optional-tag">Member</span>
+        </label>
+        <input type="number" id="editItemCount" min="1" step="1" placeholder="যেমন: ১">
       </div>
 
       <div class="modal-actions">
@@ -3057,7 +3216,7 @@
   <div id="loginModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loginModalHeading" onclick="closeModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
       <h3 id="loginModalHeading">🔐 Member Access Code</h3>
-      <p class="modal-desc">নতুন বিভাগ তৈরি, লেখা এডিট/মুছা, ঘর সেটিংস ও মোট সংরক্ষণকারীর সংখ্যা দেখতে কোড দিন:</p>
+      <p class="modal-desc">নতুন বিভাগ তৈরি, লেখা এডিট/মুছা, ঘর সেটিংস ও একই লেখা কতজন জমা দিয়েছেন তা দেখতে কোড দিন:</p>
 
       <div class="password-input-wrap">
         <input type="password" id="accessCodeInput" placeholder="Access Code লিখুন..." onkeyup="if(event.key === 'Enter') verifyMemberCode()">
@@ -3120,7 +3279,6 @@
   </div>
 
   <script>
-    // Supabase Project URL এবং Publishable Key সংযুক্ত করা হয়েছে:
     const SUPABASE_URL = "https://bcuolqobyygvxevqjnjo.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable__ctr-3TCwiYO2qN-T8KVfA_mbRYQzXs";
     const SUPABASE_STATE_TABLE = "archive_state";
@@ -3156,7 +3314,12 @@
       favourites: 'sahityaLocalFavouritesV1',
       theme: 'sahityaThemeMode',
       readerFont: 'sahityaReaderFontScale',
+      readerFontFamily: 'sahityaReaderFontFamily',
+      readerLineSpacing: 'sahityaReaderLineSpacing',
       ereaderPaperTheme: 'sahityaEReaderPaperTheme',
+      readerShowNotes: 'sahityaReaderShowNotes',
+      readerProseAlign: 'sahityaReaderProseAlign',
+      readerToolbarCollapsed: 'sahityaReaderToolbarCollapsed',
       backupVisibleToReader: 'sahityaBackupVisibleToReader',
       showCategoryCounts: 'sahityaShowCategoryCounts'
     };
@@ -3233,6 +3396,15 @@
       if (typeof value === 'string') return value;
       if (typeof value === 'number' || typeof value === 'boolean') return String(value);
       return fallback;
+    }
+
+    function createMemberSubmissionBadge(countValue) {
+      const safeCount = Math.max(1, Math.floor(Number(countValue) || 1));
+      const badge = document.createElement('div');
+      badge.className = 'member-stats-badge' + (safeCount > 1 ? ' multiple' : '');
+      const iconChar = safeCount > 1 ? '👥' : '👤';
+      badge.textContent = `${iconChar} জমা দিয়েছেন: ${toBanglaNumber(safeCount)} জন`;
+      return badge;
     }
 
     function isDataImageUrl(val) {
@@ -3603,13 +3775,33 @@
       const themeRes = safeGetStorage(STORAGE_KEYS.theme);
       if (themeRes.ok && (themeRes.value === 'night' || themeRes.value === 'day')) theme = themeRes.value;
 
-      let readerFont = 'medium';
+      let readerFont = 'large';
       const fontRes = safeGetStorage(STORAGE_KEYS.readerFont);
       if (fontRes.ok && ['small', 'medium', 'large', 'xlarge'].includes(fontRes.value)) readerFont = fontRes.value;
+
+      let readerFontFamily = 'serif';
+      const fontFamRes = safeGetStorage(STORAGE_KEYS.readerFontFamily);
+      if (fontFamRes.ok && ['serif', 'sans'].includes(fontFamRes.value)) readerFontFamily = fontFamRes.value;
+
+      let readerLineSpacing = 'relaxed';
+      const lineSpRes = safeGetStorage(STORAGE_KEYS.readerLineSpacing);
+      if (lineSpRes.ok && ['tight', 'normal', 'relaxed'].includes(lineSpRes.value)) readerLineSpacing = lineSpRes.value;
 
       let ereaderPaperTheme = 'paper';
       const eThemeRes = safeGetStorage(STORAGE_KEYS.ereaderPaperTheme);
       if (eThemeRes.ok && ['paper', 'day', 'night'].includes(eThemeRes.value)) ereaderPaperTheme = eThemeRes.value;
+
+      let readerShowNotes = true;
+      const notesVisRes = safeGetStorage(STORAGE_KEYS.readerShowNotes);
+      if (notesVisRes.ok && notesVisRes.value !== null) readerShowNotes = notesVisRes.value === 'true';
+
+      let readerProseAlign = false;
+      const proseRes = safeGetStorage(STORAGE_KEYS.readerProseAlign);
+      if (proseRes.ok && proseRes.value !== null) readerProseAlign = proseRes.value === 'true';
+
+      let readerToolbarCollapsed = true;
+      const tbColRes = safeGetStorage(STORAGE_KEYS.readerToolbarCollapsed);
+      if (tbColRes.ok && tbColRes.value !== null) readerToolbarCollapsed = tbColRes.value === 'true';
 
       let backupVisibleToReader = false;
       const backupVisRes = safeGetStorage(STORAGE_KEYS.backupVisibleToReader);
@@ -3624,7 +3816,12 @@
         config: normalized.config,
         theme,
         readerFont,
+        readerFontFamily,
+        readerLineSpacing,
         ereaderPaperTheme,
+        readerShowNotes,
+        readerProseAlign,
+        readerToolbarCollapsed,
         backupVisibleToReader,
         showCategoryCounts,
         hadCorruptData,
@@ -3663,7 +3860,13 @@
 
     let isNightMode = initialState.theme === 'night';
     let readerFontScale = initialState.readerFont;
+    let readerFontFamily = initialState.readerFontFamily;
+    let readerLineSpacing = initialState.readerLineSpacing;
     let ereaderPaperTheme = initialState.ereaderPaperTheme;
+    let readerShowNotes = initialState.readerShowNotes;
+    let readerProseAlign = initialState.readerProseAlign;
+    let readerToolbarCollapsed = initialState.readerToolbarCollapsed;
+    let readerFocusMode = false;
     let backupVisibleToReader = initialState.backupVisibleToReader;
     let showCategoryCounts = initialState.showCategoryCounts;
 
@@ -5652,6 +5855,29 @@
       if (savedOk) showToast("✅ ব্যাকআপ থেকে ডেটা সফলভাবে রিস্টোর ও সিঙ্ক হয়েছে!");
     }
 
+    let readerTouchStartX = 0;
+    let readerTouchStartY = 0;
+
+    document.getElementById('readerModalBox').addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      readerTouchStartX = e.touches[0].clientX;
+      readerTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.getElementById('readerModalBox').addEventListener('touchend', (e) => {
+      if (!activeReaderContext || !e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - readerTouchStartX;
+      const dy = e.changedTouches[0].clientY - readerTouchStartY;
+      if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) stepReaderEntry(1);
+        else stepReaderEntry(-1);
+      }
+    }, { passive: true });
+
+    document.getElementById('readerModalBox').addEventListener('scroll', () => {
+      updateReaderScrollProgress();
+    }, { passive: true });
+
     document.addEventListener('keydown', (e) => {
       if (document.getElementById('readerModal').style.display === 'flex') {
         if (e.key === 'ArrowLeft') {
@@ -5728,347 +5954,7 @@
       const lines = toSafeString(text).split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       if (lines.length >= 2) return `${lines[0]}\n${lines[1]}...`;
       const single = (lines[0] || toSafeString(text)).trim();
-      return single.length > 85 ? `${single.slice(0, 85).trim()}...` : single;
-    }
-
-    function applyReaderFontUI() {
-      const readerTextEl = document.getElementById('readerText');
-      const map = {
-        small: { fontSize: '1.05rem', lineHeight: '1.85', btnId: 'fontSmallBtn' },
-        medium: { fontSize: '1.24rem', lineHeight: '2.0', btnId: 'fontMediumBtn' },
-        large: { fontSize: '1.42rem', lineHeight: '2.12', btnId: 'fontLargeBtn' },
-        xlarge: { fontSize: '1.62rem', lineHeight: '2.22', btnId: 'fontXLargeBtn' }
-      };
-      const cfg = map[readerFontScale] || map.medium;
-      if (readerTextEl) {
-        readerTextEl.style.fontSize = cfg.fontSize;
-        readerTextEl.style.lineHeight = cfg.lineHeight;
-      }
-      ['fontSmallBtn', 'fontMediumBtn', 'fontLargeBtn', 'fontXLargeBtn'].forEach(id => {
-        const btn = document.getElementById(id);
-        if (btn) btn.classList.toggle('active', id === cfg.btnId);
-      });
-    }
-
-    function setReaderFontScale(scale) {
-      if (!['small', 'medium', 'large', 'xlarge'].includes(scale)) return;
-      readerFontScale = scale;
-      applyReaderFontUI();
-      safeSetStorage(STORAGE_KEYS.readerFont, readerFontScale);
-    }
-
-    function applyEReaderThemeUI() {
-      const box = document.getElementById('readerModalBox');
-      if (!box) return;
-      box.classList.remove('ereader-paper', 'ereader-day', 'ereader-night');
-
-      const activeTheme = ['paper', 'day', 'night'].includes(ereaderPaperTheme)
-        ? ereaderPaperTheme
-        : (isNightMode ? 'night' : 'paper');
-
-      if (activeTheme === 'paper') box.classList.add('ereader-paper');
-      else if (activeTheme === 'night') box.classList.add('ereader-night');
-      else box.classList.add('ereader-day');
-
-      const paperBtn = document.getElementById('readerThemePaperBtn');
-      const dayBtn = document.getElementById('readerThemeDayBtn');
-      const nightBtn = document.getElementById('readerThemeNightBtn');
-      if (paperBtn) paperBtn.classList.toggle('active', activeTheme === 'paper');
-      if (dayBtn) dayBtn.classList.toggle('active', activeTheme === 'day');
-      if (nightBtn) nightBtn.classList.toggle('active', activeTheme === 'night');
-    }
-
-    function setEReaderPaperTheme(mode) {
-      if (!['paper', 'day', 'night'].includes(mode)) return;
-      ereaderPaperTheme = mode;
-      applyEReaderThemeUI();
-      safeSetStorage(STORAGE_KEYS.ereaderPaperTheme, ereaderPaperTheme);
-    }
-
-    function syncReaderFavButton(item) {
-      const favBtn = document.getElementById('readerFavBtn');
-      if (!favBtn || !item) return;
-      if (item.isFavourite) {
-        favBtn.textContent = '⭐ প্রিয়তে আছে';
-        favBtn.classList.add('active');
-      } else {
-        favBtn.textContent = '☆ প্রিয়তে রাখুন';
-        favBtn.classList.remove('active');
-      }
-    }
-
-    function estimateReadingStatsText(text) {
-      const clean = toSafeString(text).trim();
-      const charCount = clean.length;
-      const wordCount = clean ? clean.split(/\s+/).length : 0;
-      const mins = Math.max(1, Math.round(wordCount / 160));
-      if (wordCount <= 40) {
-        return `${toBanglaNumber(charCount)} অক্ষর • ${toBanglaNumber(wordCount)} শব্দ`;
-      }
-      return `${toBanglaNumber(wordCount)} শব্দ • ~${toBanglaNumber(mins)} মিনিট পাঠ`;
-    }
-
-    function renderReaderModalContent() {
-      if (!activeReaderContext) return;
-      const { entries, posIndex } = activeReaderContext;
-      const currentEntry = entries[posIndex];
-      if (!currentEntry || !currentEntry.item) return;
-
-      const item = currentEntry.item;
-      const originalIndex = currentEntry.originalIndex;
-      const list = currentEntry.list;
-      const catLabel = currentEntry.categoryName || getDisplayCategoryLabel();
-
-      const statsEl = document.getElementById('readerReadStats');
-      if (statsEl) statsEl.textContent = estimateReadingStatsText(item.text);
-
-      const badges = [];
-      badges.push(`<span class="tag-badge">📚 ${escapeHTML(catLabel)}</span>`);
-      if (item.tag) badges.push(`<span class="tag-badge">🏷️ ${escapeHTML(item.tag)}</span>`);
-      if (item.era) badges.push(`<span class="era-badge">⏳ ${escapeHTML(item.era)}</span>`);
-      if (item.source) badges.push(`<span class="source-badge">📖 উৎস: ${escapeHTML(item.source)}</span>`);
-      badges.push(`<span class="tag-badge">🔢 #${escapeHTML(toBanglaNumber(originalIndex + 1))}</span>`);
-
-      document.getElementById('readerBadges').innerHTML = badges.join('');
-      document.getElementById('readerTitle').textContent = item.title
-        ? item.title
-        : `${catLabel} — পাঠ #${toBanglaNumber(originalIndex + 1)}`;
-      document.getElementById('readerText').textContent = item.text;
-
-      const authorSigEl = document.getElementById('readerAuthorSig');
-      if (authorSigEl) {
-        if (item.author) {
-          authorSigEl.style.display = 'block';
-          authorSigEl.textContent = `— ${item.author}`;
-        } else {
-          authorSigEl.style.display = 'none';
-          authorSigEl.textContent = '';
-        }
-      }
-
-      document.getElementById('readerEra').innerHTML = '';
-      document.getElementById('readerSource').innerHTML = '';
-
-      const notesEl = document.getElementById('readerNotes');
-      notesEl.innerHTML = '';
-      if (Array.isArray(item.notes) && item.notes.length > 0) {
-        item.notes.forEach(n => {
-          const div = document.createElement('div');
-          div.className = 'reader-note-card';
-          div.textContent = `📝 ${n}`;
-          notesEl.appendChild(div);
-        });
-      }
-
-      const totalCount = entries.length;
-      const stepNavEl = document.getElementById('readerStepNav');
-      const prevBtn = document.getElementById('readerPrevEntryBtn');
-      const nextBtn = document.getElementById('readerNextEntryBtn');
-      const counterEl = document.getElementById('readerStepCounter');
-      const progressEl = document.getElementById('readerProgressFill');
-
-      if (progressEl && totalCount > 0) {
-        const pct = ((posIndex + 1) / totalCount) * 100;
-        progressEl.style.width = `${pct.toFixed(1)}%`;
-      }
-
-      if (totalCount > 1) {
-        stepNavEl.style.display = 'flex';
-        prevBtn.disabled = posIndex <= 0;
-        nextBtn.disabled = posIndex >= totalCount - 1;
-        counterEl.textContent = `পাঠক্রম: ${toBanglaNumber(posIndex + 1)} / ${toBanglaNumber(totalCount)}`;
-      } else {
-        stepNavEl.style.display = 'none';
-      }
-
-      applyReaderFontUI();
-      applyEReaderThemeUI();
-      syncReaderFavButton(item);
-
-      const favBtn = document.getElementById('readerFavBtn');
-      favBtn.onclick = () => {
-        toggleFavourite(originalIndex, list);
-        syncReaderFavButton(item);
-      };
-
-      const copyBtn = document.getElementById('readerCopyBtn');
-      copyBtn.onclick = () => copyLiterature(item);
-
-      const modalBox = document.getElementById('readerModalBox');
-      if (modalBox) modalBox.scrollTop = 0;
-    }
-
-    function openReaderModal(item, originalIndex, customList = null, customEntries = null, customPos = null) {
-      if (!item) return;
-      const fallbackList = customList || getActiveItemsList() || [];
-      let entries = customEntries;
-      let posIndex = customPos;
-
-      if (!Array.isArray(entries) || entries.length === 0) {
-        entries = fallbackList.map((it, idx) => ({
-          item: it,
-          originalIndex: idx,
-          list: fallbackList,
-          categoryName: getDisplayCategoryLabel()
-        }));
-        posIndex = entries.findIndex(e => e.item === item || e.originalIndex === originalIndex);
-        if (posIndex < 0) posIndex = 0;
-      }
-
-      activeReaderContext = { entries, posIndex: Math.max(0, Math.min(posIndex, entries.length - 1)) };
-      renderReaderModalContent();
-      document.getElementById('readerModal').style.display = 'flex';
-    }
-
-    function stepReaderEntry(delta) {
-      if (!activeReaderContext) return;
-      const nextPos = activeReaderContext.posIndex + delta;
-      if (nextPos < 0 || nextPos >= activeReaderContext.entries.length) return;
-      activeReaderContext.posIndex = nextPos;
-      renderReaderModalContent();
-    }
-
-    function closeReaderModal() {
-      document.getElementById('readerModal').style.display = 'none';
-      activeReaderContext = null;
-    }
-
-    function openEditItemModal(originalIndex, customList = null, customCatLabel = null) {
-      const targetList = customList || getActiveItemsList();
-      if (!targetList || !targetList[originalIndex]) return;
-      const item = targetList[originalIndex];
-
-      if (!canManageItem(item)) {
-        showToast("শুধুমাত্র Member সংরক্ষিত লেখা সম্পাদনা করতে পারবেন।", true);
-        return;
-      }
-
-      editingItemContext = {
-        originalIndex,
-        list: targetList,
-        categoryLabel: customCatLabel || getDisplayCategoryLabel()
-      };
-
-      const cfg = isTopicTreeNode(archiveItems[currentCategory])
-        ? getTopicLeafFieldsConfig()
-        : getCatConfig(currentCategory);
-      document.getElementById('editTitleBlock').style.display = (cfg.hasTitle || item.title) ? 'block' : 'none';
-      document.getElementById('editAuthorBlock').style.display = (cfg.hasAuthor || item.author) ? 'block' : 'none';
-      document.getElementById('editEraBlock').style.display = (cfg.hasEra || item.era) ? 'block' : 'none';
-
-      document.getElementById('editItemTitle').value = item.title || '';
-      document.getElementById('editItemAuthor').value = item.author || '';
-      document.getElementById('editItemTag').value = item.tag || '';
-      document.getElementById('editItemText').value = item.text || '';
-      document.getElementById('editItemEra').value = item.era || '';
-      document.getElementById('editItemSource').value = item.source || '';
-      document.getElementById('editItemNote').value = Array.isArray(item.notes) ? item.notes.join(' | ') : '';
-
-      document.getElementById('editItemModal').style.display = 'flex';
-      document.getElementById('editItemText').focus();
-    }
-
-    function closeEditItemModal() {
-      document.getElementById('editItemModal').style.display = 'none';
-      editingItemContext = null;
-    }
-
-    function requestSaveEditedItem() {
-      if (!editingItemContext) return;
-      const { originalIndex, list } = editingItemContext;
-      const item = list[originalIndex];
-      if (!item || !canManageItem(item)) return;
-
-      const updatedText = document.getElementById('editItemText').value.trim();
-      if (!updatedText) {
-        showToast("অনুগ্রহ করে মূল লেখাটি দিন!", true);
-        return;
-      }
-
-      const updatedTitle = document.getElementById('editItemTitle').value.trim();
-      const updatedAuthor = document.getElementById('editItemAuthor').value.trim();
-      const updatedTag = document.getElementById('editItemTag').value.trim();
-      const updatedEra = document.getElementById('editItemEra').value.trim();
-      const updatedSource = document.getElementById('editItemSource').value.trim();
-      const updatedNoteRaw = document.getElementById('editItemNote').value.trim();
-
-      const applyChanges = () => {
-        item.title = updatedTitle;
-        item.author = updatedAuthor;
-        item.tag = updatedTag;
-        item.text = updatedText;
-        item.era = updatedEra;
-        item.source = updatedSource;
-        item.notes = updatedNoteRaw
-          ? updatedNoteRaw.split('|').map(s => s.trim()).filter(Boolean)
-          : [];
-
-        const savedOk = saveData();
-        closeEditItemModal();
-        if (activeView === 'favourite') {
-          renderFavouritePage();
-        } else {
-          renderItems();
-        }
-        if (savedOk) showToast("✏️ সংরক্ষিত লেখা সফলভাবে আপডেট হয়েছে!");
-      };
-
-      const isLong = isLongLiterature(updatedText);
-      const isAlreadyInList = list.some((other, idx) => idx !== originalIndex && normalizeText(other.text) === normalizeText(updatedText));
-
-      if (isLong && isAlreadyInList) {
-        openConfirmModal(
-          "✏️ বড় লেখা ও ডুপ্লিকেট সতর্কতা",
-          "এই দীর্ঘ লেখাটি ইতিমধ্যে এই বিভাগে সংরক্ষিত আছে। আপনি কি তবুও পরিবর্তন সেভ করতে চান?",
-          applyChanges,
-          "হ্যাঁ, সেভ করুন"
-        );
-        return;
-      }
-      if (isLong) {
-        openConfirmModal(
-          "✏️ দীর্ঘ লেখা সম্পাদনা নিশ্চিতকরণ",
-          "এটি একটি দীর্ঘ সাহিত্য অংশ। আপনি কি এই পরিবর্তনগুলো সেভ করতে নিশ্চিত?",
-          applyChanges,
-          "হ্যাঁ, সেভ করুন"
-        );
-        return;
-      }
-      if (isAlreadyInList) {
-        openConfirmModal(
-          "✏️ ডুপ্লিকেট সতর্কতা",
-          "একই লেখা এই বিভাগে ইতিমধ্যে আছে। আপনি কি পরিবর্তন সেভ করতে চান?",
-          applyChanges,
-          "হ্যাঁ, সেভ করুন"
-        );
-        return;
-      }
-
-      applyChanges();
-    }
-
-    function openConfirmModal(title, message, onConfirm, confirmBtnText = "নিশ্চিত করুন") {
-      document.getElementById('confirmModalTitle').textContent = title;
-      document.getElementById('confirmModalMessage').textContent = message;
-      const actionBtn = document.getElementById('confirmModalActionBtn');
-      actionBtn.textContent = confirmBtnText;
-      pendingConfirmCallback = onConfirm;
-      actionBtn.onclick = () => {
-        const cb = pendingConfirmCallback;
-        closeConfirmModal();
-        if (typeof cb === 'function') cb();
-      };
-      document.getElementById('confirmModal').style.display = 'flex';
-      actionBtn.focus();
-    }
-
-    function closeConfirmModal() {
-      document.getElementById('confirmModal').style.display = 'none';
-      pendingConfirmCallback = null;
-    }
-
-    function closeAllDropdowns() {
-      document.querySelectorAll('.dropdown-menu.open').forEach(menu => menu.classList.remove('open'));
+      return single.length > 85 ? `${single.slice(0, 85).trim()}...` : `${single}...`;
     }
 
     function toggleDropdown(menuId) {
@@ -6079,12 +5965,17 @@
       if (willOpen) target.classList.add('open');
     }
 
+    function closeAllDropdowns() {
+      document.querySelectorAll('.dropdown-menu.open').forEach(el => el.classList.remove('open'));
+    }
+
     document.addEventListener('click', () => {
       closeAllDropdowns();
     });
 
     function showToast(message, isWarning = false) {
       const toast = document.getElementById('toastBox');
+      if (!toast) return;
       toast.textContent = message;
       toast.style.borderBottomColor = isWarning ? '#f59e0b' : '#10b981';
       toast.classList.add('show');
@@ -6095,35 +5986,260 @@
     }
 
     function notifyStorageError(errorType) {
-      if (errorType === 'full') {
-        showToast("⚠️ ব্রাউজারের স্টোরেজ পূর্ণ! কিছু লেখা মুছে বা ব্যাকআপ নিয়ে জায়গা খালি করুন।", true);
-      } else {
-        showToast("⚠️ ব্রাউজারের স্টোরেজ অ্যাক্সেস করা যাচ্ছে না; পরিবর্তনগুলো সাময়িকভাবে মেমোরিতে আছে।", true);
+      if (errorType === 'full') showToast("⚠️ ডিভাইসের স্টোরেজ পূর্ণ! অনুগ্রহ করে কিছু পুরোনো ডেটা বা ব্যাকআপ ফাইল পরিষ্কার করুন।", true);
+      else showToast("⚠️ আপনার ব্রাউজার Local Storage অ্যাক্সেস করতে পারছে না; পরিবর্তিত তথ্য শুধু বর্তমান সেশনে থাকবে।", true);
+    }
+
+    function saveData() {
+      const resItems = safeSetStorage(STORAGE_KEYS.items, JSON.stringify(archiveItems));
+      const resConfig = safeSetStorage(STORAGE_KEYS.config, JSON.stringify(categoryConfig));
+      const localOk = resItems.ok && resConfig.ok;
+      if (!localOk) notifyStorageError(resItems.errorType || resConfig.errorType);
+
+      if (!isRemoteSyncing && sbClient) {
+        pushArchiveToSupabase(archiveItems, categoryConfig).then(remoteRes => {
+          if (!remoteRes.ok && remoteRes.reason !== 'no_client') {
+            console.warn('Supabase sync pending:', remoteRes.reason);
+          }
+        });
       }
+      return localOk;
     }
 
     function applyThemeUI() {
       document.body.classList.toggle('night-mode', isNightMode);
-      const labelText = isNightMode ? '☀️ Day Mode' : '🌙 Night Mode';
-      const badgeText = isNightMode ? 'Night' : 'Day';
-
+      const label = isNightMode ? '☀️ Day Mode' : '🌙 Night Mode';
+      const badge = isNightMode ? 'Night' : 'Day';
       ['themeMenuText', 'catThemeMenuText', 'favThemeMenuText'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.textContent = labelText;
+        if (el) el.textContent = label;
       });
       ['themeBadge', 'catThemeBadge', 'favThemeBadge'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.textContent = badgeText;
+        if (el) {
+          el.textContent = badge;
+          el.classList.toggle('on', isNightMode);
+        }
       });
-      applyEReaderThemeUI();
     }
 
     function toggleTheme() {
       isNightMode = !isNightMode;
-      applyThemeUI();
       const res = safeSetStorage(STORAGE_KEYS.theme, isNightMode ? 'night' : 'day');
+      applyThemeUI();
       if (!res.ok) notifyStorageError(res.errorType);
       showToast(isNightMode ? "🌙 Night Mode চালু হয়েছে" : "☀️ Day Mode চালু হয়েছে");
+    }
+
+    function applyReaderToolbarCollapseUI() {
+      const toolbar = document.getElementById('readerToolbar');
+      const btn = document.getElementById('readerToolbarCollapseBtn');
+      if (toolbar) toolbar.classList.toggle('collapsed', readerToolbarCollapsed);
+      if (btn) {
+        btn.innerHTML = readerToolbarCollapsed
+          ? '<span>🛠️ পাঠ সেটিংস দেখান</span>'
+          : '<span>🔼 পাঠ সেটিংস লুকান</span>';
+      }
+    }
+
+    function toggleReaderToolbarCollapse() {
+      readerToolbarCollapsed = !readerToolbarCollapsed;
+      safeSetStorage(STORAGE_KEYS.readerToolbarCollapsed, String(readerToolbarCollapsed));
+      applyReaderToolbarCollapseUI();
+    }
+
+    function applyReaderFontScaleUI() {
+      const readerTextEl = document.getElementById('readerText');
+      const sizeMap = {
+        small: { fontSize: '1.1rem', lineHeight: readerLineSpacing === 'tight' ? '1.8' : (readerLineSpacing === 'relaxed' ? '2.25' : '2.02') },
+        medium: { fontSize: '1.26rem', lineHeight: readerLineSpacing === 'tight' ? '1.84' : (readerLineSpacing === 'relaxed' ? '2.3' : '2.08') },
+        large: { fontSize: '1.46rem', lineHeight: readerLineSpacing === 'tight' ? '1.88' : (readerLineSpacing === 'relaxed' ? '2.35' : '2.14') },
+        xlarge: { fontSize: '1.68rem', lineHeight: readerLineSpacing === 'tight' ? '1.92' : (readerLineSpacing === 'relaxed' ? '2.4' : '2.2') }
+      };
+      const cfg = sizeMap[readerFontScale] || sizeMap.medium;
+      if (readerTextEl) {
+        readerTextEl.style.fontSize = cfg.fontSize;
+        readerTextEl.style.lineHeight = cfg.lineHeight;
+        readerTextEl.classList.toggle('sans-font', readerFontFamily === 'sans');
+        readerTextEl.classList.toggle('prose-mode', readerProseAlign);
+      }
+      ['small', 'medium', 'large', 'xlarge'].forEach(s => {
+        const btn = document.getElementById(`font${s.charAt(0).toUpperCase() + s.slice(1)}Btn`);
+        if (btn) btn.classList.toggle('active', readerFontScale === s);
+      });
+
+      const serifBtn = document.getElementById('fontSerifBtn');
+      const sansBtn = document.getElementById('fontSansBtn');
+      if (serifBtn) serifBtn.classList.toggle('active', readerFontFamily === 'serif');
+      if (sansBtn) sansBtn.classList.toggle('active', readerFontFamily === 'sans');
+
+      const proseBtn = document.getElementById('proseAlignBtn');
+      if (proseBtn) proseBtn.classList.toggle('active', readerProseAlign);
+
+      const lineTightBtn = document.getElementById('lineTightBtn');
+      const lineNormalBtn = document.getElementById('lineNormalBtn');
+      const lineRelaxedBtn = document.getElementById('lineRelaxedBtn');
+      if (lineTightBtn) lineTightBtn.classList.toggle('active', readerLineSpacing === 'tight');
+      if (lineNormalBtn) lineNormalBtn.classList.toggle('active', readerLineSpacing === 'normal');
+      if (lineRelaxedBtn) lineRelaxedBtn.classList.toggle('active', readerLineSpacing === 'relaxed');
+    }
+
+    function applyEReaderPaperThemeUI() {
+      const box = document.getElementById('readerModalBox');
+      if (!box) return;
+      box.classList.remove('ereader-paper', 'ereader-day', 'ereader-night');
+      const activeMode = ereaderPaperTheme || (isNightMode ? 'night' : 'paper');
+      box.classList.add(`ereader-${activeMode}`);
+
+      const paperBtn = document.getElementById('readerThemePaperBtn');
+      const dayBtn = document.getElementById('readerThemeDayBtn');
+      const nightBtn = document.getElementById('readerThemeNightBtn');
+      if (paperBtn) paperBtn.classList.toggle('active', activeMode === 'paper');
+      if (dayBtn) dayBtn.classList.toggle('active', activeMode === 'day');
+      if (nightBtn) nightBtn.classList.toggle('active', activeMode === 'night');
+    }
+
+    function applyReaderNotesVisibilityUI() {
+      const notesWrap = document.getElementById('readerSupplementaryWrap');
+      const toggleBtn = document.getElementById('readerNotesToggleBtn');
+      if (notesWrap) notesWrap.classList.toggle('reader-notes-hidden', !readerShowNotes);
+      if (toggleBtn) toggleBtn.classList.toggle('active', readerShowNotes);
+    }
+
+    function applyReaderFocusModeUI() {
+      const box = document.getElementById('readerModalBox');
+      const focusBtn = document.getElementById('readerFocusToggleBtn');
+      if (box) box.classList.toggle('focus-mode', readerFocusMode);
+      if (focusBtn) focusBtn.classList.toggle('active', readerFocusMode);
+    }
+
+    function setReaderFontScale(scale) {
+      if (!['small', 'medium', 'large', 'xlarge'].includes(scale)) return;
+      readerFontScale = scale;
+      safeSetStorage(STORAGE_KEYS.readerFont, scale);
+      applyReaderFontScaleUI();
+      updateReaderScrollProgress();
+    }
+
+    function setReaderFontFamily(fam) {
+      if (!['serif', 'sans'].includes(fam)) return;
+      readerFontFamily = fam;
+      safeSetStorage(STORAGE_KEYS.readerFontFamily, fam);
+      applyReaderFontScaleUI();
+      updateReaderScrollProgress();
+    }
+
+    function setReaderLineSpacing(spacing) {
+      if (!['tight', 'normal', 'relaxed'].includes(spacing)) return;
+      readerLineSpacing = spacing;
+      safeSetStorage(STORAGE_KEYS.readerLineSpacing, spacing);
+      applyReaderFontScaleUI();
+      updateReaderScrollProgress();
+    }
+
+    function toggleReaderProseAlignment() {
+      readerProseAlign = !readerProseAlign;
+      safeSetStorage(STORAGE_KEYS.readerProseAlign, String(readerProseAlign));
+      applyReaderFontScaleUI();
+      updateReaderScrollProgress();
+      showToast(readerProseAlign ? "¶ প্যারাগ্রাফ জাস্টিফাইড মোড চালু" : "¶ স্বাভাবিক লাইন বিন্যাস চালু");
+    }
+
+    function setEReaderPaperTheme(mode) {
+      if (!['paper', 'day', 'night'].includes(mode)) return;
+      ereaderPaperTheme = mode;
+      safeSetStorage(STORAGE_KEYS.ereaderPaperTheme, mode);
+      applyEReaderPaperThemeUI();
+    }
+
+    function toggleReaderNotesVisibility() {
+      readerShowNotes = !readerShowNotes;
+      safeSetStorage(STORAGE_KEYS.readerShowNotes, String(readerShowNotes));
+      applyReaderNotesVisibilityUI();
+      updateReaderScrollProgress();
+      showToast(readerShowNotes ? "💡 ব্যাখ্যা ও টীকা দেখানো হচ্ছে" : "💡 ব্যাখ্যা ও টীকা লুকানো হয়েছে");
+    }
+
+    function toggleReaderFocusMode() {
+      readerFocusMode = !readerFocusMode;
+      applyReaderFocusModeUI();
+      updateReaderScrollProgress();
+      showToast(readerFocusMode ? "🎯 ফোকাস পাঠ মোড চালু" : "🎯 সাধারণ পাঠ মোড চালু");
+    }
+
+    function updateReaderScrollProgress() {
+      const box = document.getElementById('readerModalBox');
+      const fill = document.getElementById('readerProgressFill');
+      const pctEl = document.getElementById('readerProgressPercent');
+      if (!box || !fill || !pctEl) return;
+
+      const maxScroll = Math.max(0, box.scrollHeight - box.clientHeight);
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, Math.round((box.scrollTop / maxScroll) * 100))) : 100;
+      fill.style.width = `${pct}%`;
+      pctEl.textContent = `${toBanglaNumber(pct)}%`;
+    }
+
+    function openConfirmModal(title, message, onConfirm, confirmLabel = "নিশ্চিত করুন") {
+      document.getElementById('confirmModalTitle').textContent = title;
+      document.getElementById('confirmModalMessage').textContent = message;
+      const actionBtn = document.getElementById('confirmModalActionBtn');
+      actionBtn.textContent = confirmLabel;
+      pendingConfirmCallback = onConfirm;
+      document.getElementById('confirmModal').style.display = 'flex';
+      actionBtn.focus();
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').style.display = 'none';
+      pendingConfirmCallback = null;
+    }
+
+    document.getElementById('confirmModalActionBtn').addEventListener('click', () => {
+      const cb = pendingConfirmCallback;
+      closeConfirmModal();
+      if (typeof cb === 'function') cb();
+    });
+
+    function handleMemberClick() {
+      if (isMember) {
+        openConfirmModal(
+          "🔒 Member Mode থেকে বের হবেন?",
+          "আপনি কি Member Mode বন্ধ করে সাধারণ পাঠক মোডে ফিরে যেতে চান?",
+          () => {
+            isMember = false;
+            activeDeleteCategory = null;
+            activeDeleteSubNode = null;
+            updateMemberUI();
+            if (activeView === 'category') {
+              renderCategorySubView();
+            } else if (activeView === 'favourite') {
+              renderFavouritePage();
+            } else {
+              renderCategories();
+            }
+            showToast("Member Mode বন্ধ করা হয়েছে।", true);
+          },
+          "বের হোন"
+        );
+      } else {
+        openLoginModal();
+      }
+    }
+
+    function openLoginModal() {
+      const input = document.getElementById('accessCodeInput');
+      input.type = 'password';
+      input.value = '';
+      document.getElementById('togglePasswordBtn').textContent = '👁️ Show';
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('loginModal').style.display = 'flex';
+      input.focus();
+    }
+
+    function closeModal() {
+      document.getElementById('loginModal').style.display = 'none';
+      document.getElementById('accessCodeInput').value = '';
+      document.getElementById('loginError').style.display = 'none';
     }
 
     function togglePasswordVisibility() {
@@ -6136,177 +6252,70 @@
         input.type = 'password';
         btn.textContent = '👁️ Show';
       }
-    }
-
-    function saveData() {
-      let allSavedOk = true;
-      const itemsRes = safeSetStorage(STORAGE_KEYS.items, JSON.stringify(archiveItems));
-      const cfgRes = safeSetStorage(STORAGE_KEYS.config, JSON.stringify(categoryConfig));
-      if (!itemsRes.ok || !cfgRes.ok) {
-        allSavedOk = false;
-        notifyStorageError(!itemsRes.ok ? itemsRes.errorType : cfgRes.errorType);
-      }
-      if (!isRemoteSyncing && sbClient) {
-        pushArchiveToSupabase(archiveItems, categoryConfig).then((res) => {
-          if (!res.ok) {
-            console.warn('Supabase background sync skipped/failed:', res.reason);
-          }
-        });
-      }
-      return allSavedOk;
-    }
-
-    function updateCharCounter() {
-      const text = document.getElementById('newItemText').value;
-      const counter = document.getElementById('charCounter');
-      if (counter) counter.textContent = `${toBanglaNumber(text.length)} টি অক্ষর`;
-    }
-
-    function collectAllEntriesWithMeta() {
-      const all = [];
-      const pushFromList = (list, catName, subGroup = "", subTopic = "") => {
-        if (!Array.isArray(list)) return;
-        const displayCat = getDisplayCategoryLabel(catName, subGroup, subTopic);
-        list.forEach((item, idx) => {
-          if (item && typeof item.text === 'string' && item.text.trim()) {
-            all.push({
-              item,
-              originalIndex: idx,
-              list,
-              rootCategory: catName,
-              subGroup,
-              subTopic,
-              categoryName: displayCat
-            });
-          }
-        });
-      };
-
-      Object.keys(archiveItems).forEach(catName => {
-        const val = archiveItems[catName];
-        if (isTopicTreeNode(val)) {
-          Object.keys(val.children).forEach(grpName => {
-            const grpNode = val.children[grpName];
-            if (isTopicTreeNode(grpNode)) {
-              Object.keys(grpNode.children).forEach(topicName => {
-                pushFromList(grpNode.children[topicName], catName, grpName, topicName);
-              });
-            }
-          });
-        } else {
-          pushFromList(val, catName, "", "");
-        }
-      });
-      return all;
-    }
-
-    function updateFavouriteBadges() {
-      const favCount = collectAllEntriesWithMeta().filter(e => Boolean(e.item.isFavourite)).length;
-      const bnCount = toBanglaNumber(favCount);
-
-      const topCountEl = document.getElementById('topFavQuickCount');
-      if (topCountEl) topCountEl.textContent = bnCount;
-
-      ['menuFavCountPill', 'catMenuFavCountPill'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = bnCount;
-      });
-
-      const favTotalBadge = document.getElementById('favPageTotalBadge');
-      if (favTotalBadge) favTotalBadge.textContent = `মোট ${bnCount} টি প্রিয়`;
-    }
-
-    function toggleFavourite(originalIndex, customList = null) {
-      const list = customList || getActiveItemsList();
-      if (!list || !list[originalIndex]) return;
-
-      const item = list[originalIndex];
-      item.isFavourite = !item.isFavourite;
-
-      if (item.id) {
-        if (item.isFavourite) localFavIds.add(item.id);
-        else localFavIds.delete(item.id);
-        saveLocalFavouriteIds(localFavIds);
-      }
-
-      const localRes = safeSetStorage(STORAGE_KEYS.items, JSON.stringify(archiveItems));
-      if (!localRes.ok) notifyStorageError(localRes.errorType);
-
-      updateFavouriteBadges();
-
-      if (activeView === 'favourite') {
-        renderFavouritePage();
-      } else if (activeView === 'category') {
-        renderItems();
-      }
-
-      showToast(item.isFavourite ? "⭐ প্রিয় তালিকায় যুক্ত হয়েছে!" : "প্রিয় তালিকা থেকে সরানো হয়েছে।");
-    }
-
-    function openFavouritePage() {
-      armPageTransitionGuard();
-      activeView = "favourite";
-      syncBodyViewClass();
-      activeDeleteCategory = null;
-      activeDeleteSubNode = null;
-      favSelectedCategory = "all";
-      favCurrentPageNum = 1;
-
-      document.getElementById('mainPage').style.display = 'none';
-      document.getElementById('categoryPage').style.display = 'none';
-      document.getElementById('favouritePage').style.display = 'block';
-
-      const favSearchInput = document.getElementById('favSearchInput');
-      if (favSearchInput) favSearchInput.value = '';
-      toggleFavSearchClearBtn();
-
-      updateFavouriteBadges();
-      renderFavouritePage();
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      syncSmartScrollIndicator();
-    }
-
-    function toggleFavSearchClearBtn() {
-      const input = document.getElementById('favSearchInput');
-      const btn = document.getElementById('favSearchClearBtn');
-      if (!input || !btn) return;
-      btn.classList.toggle('visible', input.value.length > 0);
-    }
-
-    function handleFavSearchInput() {
-      toggleFavSearchClearBtn();
-      favCurrentPageNum = 1;
-      renderFavouritePage();
-    }
-
-    function clearFavSearch() {
-      const input = document.getElementById('favSearchInput');
-      if (!input) return;
-      input.value = '';
-      toggleFavSearchClearBtn();
-      favCurrentPageNum = 1;
-      renderFavouritePage();
       input.focus();
     }
 
-    function selectFavCategoryFilter(catKey) {
-      favSelectedCategory = catKey;
-      favCurrentPageNum = 1;
-      renderFavouritePage();
+    function verifyMemberCode() {
+      const code = document.getElementById('accessCodeInput').value.trim();
+      if (code === SECRET_MEMBER_CODE) {
+        isMember = true;
+        closeModal();
+        updateMemberUI();
+        if (activeView === 'category') {
+          renderCategorySubView();
+        } else if (activeView === 'favourite') {
+          renderFavouritePage();
+        } else {
+          renderCategories();
+        }
+        showToast("🔓 Member Mode সক্রিয় হয়েছে!");
+      } else {
+        document.getElementById('loginError').style.display = 'block';
+      }
     }
 
-    function changeFavPage(delta) {
-      favCurrentPageNum += delta;
-      renderFavouritePage();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function updateMemberUI() {
+      const btn = document.getElementById('memberToggleBtn');
+      const addCatBox = document.getElementById('addCategoryBox');
+      const hint = document.getElementById('memberDeleteHint');
+      const memberFieldControls = document.getElementById('memberFieldControls');
+      const subCreateBox = document.getElementById('subNodeCreateBox');
+
+      ['memberMenuText', 'catMemberMenuText', 'favMemberMenuText'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = isMember ? '🔓 Member Mode (Exit)' : '🔑 Member Access';
+      });
+
+      if (isMember) {
+        btn.textContent = '🔓 Member';
+        btn.classList.add('active');
+        addCatBox.style.display = 'block';
+        hint.style.display = 'block';
+        if (memberFieldControls) memberFieldControls.style.display = 'block';
+        if (activeView === 'category' && isTopicTreeNode(archiveItems[currentCategory]) && !currentSubTopic) {
+          subCreateBox.style.display = 'block';
+        }
+      } else {
+        btn.textContent = '🔒 Member Access';
+        btn.classList.remove('active');
+        addCatBox.style.display = 'none';
+        hint.style.display = 'none';
+        if (memberFieldControls) memberFieldControls.style.display = 'none';
+        if (subCreateBox) subCreateBox.style.display = 'none';
+      }
+
+      applyCategoryCountVisibilityUI();
+      applyBackupVisibilityUI();
     }
 
-    function getCategoryItemCount(catName, val) {
+    function countCategoryEntries(catName) {
+      const val = archiveItems[catName];
+      if (!val) return 0;
       if (isTopicTreeNode(val)) {
         let total = 0;
-        Object.values(val.children).forEach(grp => {
-          if (isTopicTreeNode(grp)) {
-            Object.values(grp.children).forEach(arr => {
+        Object.values(val.children).forEach(grpNode => {
+          if (isTopicTreeNode(grpNode)) {
+            Object.values(grpNode.children).forEach(arr => {
               if (Array.isArray(arr)) total += arr.length;
             });
           }
@@ -6319,65 +6328,58 @@
     function renderCategories() {
       const grid = document.getElementById('categoryGrid');
       grid.innerHTML = '';
+      const rawQuery = document.getElementById('categorySearchInput').value;
+      const normQuery = normalizeSearchQuery(rawQuery);
+      const compactQuery = compactSearchString(rawQuery);
+      const allCats = Object.keys(archiveItems);
+      const showCounts = shouldShowButtonCounts();
 
-      const rawSearch = document.getElementById('categorySearchInput') ? document.getElementById('categorySearchInput').value : '';
-      const normSearch = normalizeSearchQuery(rawSearch);
-      const compactSearch = compactSearchString(rawSearch);
-
-      const allCatNames = Object.keys(archiveItems);
-      const filteredCatNames = (normSearch || compactSearch)
-        ? allCatNames.filter(cat => {
+      const categories = (normQuery || compactQuery)
+        ? allCats.filter(cat => {
             const cfg = getCatConfig(cat);
-            const isTree = cfg.kind === "topic_root" || isTopicTreeNode(archiveItems[cat]);
-            const hay = `${cat} ${isTree ? 'বিষয়ভিত্তিক ধর্ম ফোল্ডার' : 'বিভাগ'}`;
-            return normalizeSearchQuery(hay).includes(normSearch) || compactSearchString(hay).includes(compactSearch);
+            const kindLabel = cfg.kind === "topic_root" ? "বিষয়ভিত্তিক" : "";
+            const target = `${cat} ${kindLabel}`;
+            return normalizeSearchQuery(target).includes(normQuery) || compactSearchString(target).includes(compactQuery);
           })
-        : allCatNames;
+        : allCats;
 
-      if (filteredCatNames.length === 0) {
-        grid.innerHTML = allCatNames.length === 0
-          ? `<div class="empty-state" style="grid-column: 1 / -1;">এখনো কোনো বিভাগ তৈরি করা হয়নি। Member Access দিয়ে নতুন বিভাগ তৈরি করুন।</div>`
-          : `<div class="empty-state" style="grid-column: 1 / -1;">"${escapeHTML(rawSearch)}" এর সাথে মিলে এমন কোনো বিভাগ পাওয়া যায়নি।</div>`;
-        applyBackupVisibilityUI();
+      if (categories.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">${
+          (normQuery || compactQuery)
+            ? `"${escapeHTML(rawQuery.trim())}" নামে কোনো বিভাগ পাওয়া যায়নি।`
+            : 'এখনো কোনো বিভাগ তৈরি করা হয়নি।'
+        }</div>`;
         syncSmartScrollIndicator();
         return;
       }
 
-      const showCounts = shouldShowButtonCounts();
-
-      filteredCatNames.forEach(cat => {
-        const val = archiveItems[cat];
+      categories.forEach(cat => {
         const cfg = getCatConfig(cat);
-        const isTree = cfg.kind === "topic_root" || isTopicTreeNode(val);
-        const count = getCategoryItemCount(cat, val);
+        const isTopicTree = isTopicTreeNode(archiveItems[cat]);
         const isShowingDelete = isMember && activeDeleteCategory === cat;
+        const count = countCategoryEntries(cat);
+        const iconValue = getCategoryIcon(cat, cfg.icon);
 
         const btn = document.createElement('div');
-        btn.className = 'category-btn' + (isTree ? ' topic-tree-cat' : '') + (isShowingDelete ? ' show-delete' : '');
+        btn.className = 'category-btn' + (isTopicTree ? ' topic-tree-cat' : '') + (isShowingDelete ? ' show-delete' : '');
         btn.setAttribute('role', 'button');
         btn.setAttribute('tabindex', '0');
 
-        let memberToolsHTML = '';
-        if (isMember) {
-          const fieldBtn = !isTree
-            ? `<button type="button" class="cat-fields-btn">⚙️ ঘর</button>`
-            : '';
-          memberToolsHTML = `
-            <div class="cat-member-tools">
-              ${fieldBtn}
-              <button type="button" class="cat-rename-btn">🖼️ আইকন/ছবি</button>
-            </div>
-          `;
-        }
+        const memberToolsHTML = isMember
+          ? `<div class="cat-member-tools">
+               ${!isTopicTree ? `<button type="button" class="cat-fields-btn">⚙️ ঘর</button>` : ''}
+               <button type="button" class="cat-rename-btn">🖼️ আইকন/ছবি</button>
+             </div>`
+          : '';
 
-        const countHTML = showCounts
-          ? `<span class="category-count">${escapeHTML(toBanglaNumber(count))} টি সংরক্ষিত</span>`
+        const countBadgeHTML = showCounts
+          ? `<span class="category-count">সংরক্ষিত: ${escapeHTML(toBanglaNumber(count))} টি</span>`
           : '';
 
         btn.innerHTML = `
-          <div class="category-icon">${buildIconHTML(getCategoryIcon(cat, cfg.icon), cat)}</div>
+          <div class="category-icon">${buildIconHTML(iconValue, cat)}</div>
           <span class="category-name">${escapeHTML(cat)}</span>
-          ${countHTML}
+          ${countBadgeHTML}
           ${memberToolsHTML}
           <div class="category-delete-bar">
             <button type="button" class="cat-confirm-delete-btn">🗑️ Delete</button>
@@ -6453,15 +6455,15 @@
 
         btn.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') {
+            if (isMember && activeDeleteCategory === cat) return;
             e.preventDefault();
-            if (!(isMember && activeDeleteCategory === cat)) openCategory(cat);
+            openCategory(cat);
           }
         });
 
         grid.appendChild(btn);
       });
 
-      applyBackupVisibilityUI();
       syncSmartScrollIndicator();
     }
 
@@ -6470,7 +6472,7 @@
       const input = document.getElementById('newCategoryName');
       const name = input.value.trim();
       if (!name) {
-        showToast("অনুগ্রহ করে বিভাগের নাম লিখুন!", true);
+        showToast("অনুগ্রহ করে একটি বিভাগের নাম লিখুন!", true);
         return;
       }
       if (Object.prototype.hasOwnProperty.call(archiveItems, name)) {
@@ -6492,14 +6494,15 @@
       document.getElementById('catHasEra').checked = false;
 
       renderCategories();
-      if (savedOk) showToast(`"${name}" নতুন বিভাগ তৈরি হয়েছে!`);
+      if (savedOk) showToast(`"${name}" বিভাগ তৈরি হয়েছে!`);
     }
 
     function deleteCategory(catName) {
       if (!isMember || !Object.prototype.hasOwnProperty.call(archiveItems, catName)) return;
+      const totalItems = countCategoryEntries(catName);
       openConfirmModal(
         "🗑️ বিভাগ মুছে ফেলুন",
-        `"${catName}" বিভাগ এবং এর ভেতরের সংরক্ষিত সব তথ্য স্থায়ীভাবে মুছে যাবে। আপনি কি নিশ্চিত?`,
+        `"${catName}" বিভাগ এবং এর ভেতরের সংরক্ষিত ${toBanglaNumber(totalItems)}টি লেখা স্থায়ীভাবে মুছে যাবে। আপনি কি নিশ্চিত?`,
         () => {
           delete archiveItems[catName];
           delete categoryConfig[catName];
@@ -6517,7 +6520,7 @@
     }
 
     function openFieldConfigModal(catName) {
-      if (!isMember) return;
+      if (!isMember || !Object.prototype.hasOwnProperty.call(archiveItems, catName)) return;
       editingFieldsCategory = catName;
       const cfg = getCatConfig(catName);
       document.getElementById('fieldConfigModalTitle').textContent = `⚙️ "${catName}" — ঘর সেটিংস`;
@@ -6539,14 +6542,14 @@
       cfg.hasTitle = document.getElementById('editCatHasTitle').checked;
       cfg.hasAuthor = document.getElementById('editCatHasAuthor').checked;
       cfg.hasEra = document.getElementById('editCatHasEra').checked;
-      const savedOk = saveData();
 
-      if (currentCategory === editingFieldsCategory && activeView === "category") {
-        setupCategoryFormFields(editingFieldsCategory);
-        updateMemberFieldControlsUI();
-      }
+      const savedOk = saveData();
+      const targetCat = editingFieldsCategory;
       closeFieldConfigModal();
-      if (savedOk) showToast(`"${editingFieldsCategory}" বিভাগের ঘর সেটিংস আপডেট হয়েছে!`);
+
+      if (activeView === 'category' && currentCategory === targetCat) setupCategoryFormFields(targetCat);
+      renderCategories();
+      if (savedOk) showToast(`"${targetCat}" বিভাগের ঘর সেটিংস সংরক্ষিত হয়েছে।`);
     }
 
     function setupCategoryFormFields(catName) {
@@ -6555,70 +6558,71 @@
       document.getElementById('authorFieldBlock').style.display = cfg.hasAuthor ? 'block' : 'none';
       document.getElementById('eraFieldBlock').style.display = cfg.hasEra ? 'block' : 'none';
 
-      const mainLabel = document.getElementById('mainTextLabel');
-      if (catName === "প্রবাদ বাক্য") {
-        mainLabel.textContent = "📜 মূল প্রবাদ বাক্য";
-      } else if (catName === "কবিতা") {
-        mainLabel.textContent = "📜 কবিতার পঙ্‌ক্তি বা অংশ";
-      } else if (catName === "ছোটগল্প") {
-        mainLabel.textContent = "📜 গল্পের অংশ বা উদ্ধৃতি";
-      } else if (catName === "ছড়া ও ধাঁধা") {
-        mainLabel.textContent = "📜 মূল ছড়া বা ধাঁধা";
-      } else {
-        mainLabel.textContent = `📜 মূল ${catName} লেখা`;
+      const menuTitle = document.getElementById('menuTitleStatus');
+      const menuAuthor = document.getElementById('menuAuthorStatus');
+      const menuEra = document.getElementById('menuEraStatus');
+      if (menuTitle) {
+        menuTitle.textContent = cfg.hasTitle ? 'চালু' : 'বন্ধ';
+        menuTitle.classList.toggle('on', Boolean(cfg.hasTitle));
       }
-    }
-
-    function updateMemberFieldControlsUI() {
-      const memberControls = document.getElementById('memberFieldControls');
-      if (!isMember) {
-        memberControls.style.display = 'none';
-        return;
+      if (menuAuthor) {
+        menuAuthor.textContent = cfg.hasAuthor ? 'চালু' : 'বন্ধ';
+        menuAuthor.classList.toggle('on', Boolean(cfg.hasAuthor));
+      }
+      if (menuEra) {
+        menuEra.textContent = cfg.hasEra ? 'চালু' : 'বন্ধ';
+        menuEra.classList.toggle('on', Boolean(cfg.hasEra));
       }
 
-      const rootVal = archiveItems[currentCategory];
-      if (isTopicTreeNode(rootVal)) {
-        memberControls.style.display = 'none';
-        return;
-      }
-
-      memberControls.style.display = 'block';
-      const cfg = getCatConfig(currentCategory);
-
-      const titlePill = document.getElementById('menuTitleStatus');
-      const authorPill = document.getElementById('menuAuthorStatus');
-      const eraPill = document.getElementById('menuEraStatus');
-
-      titlePill.textContent = cfg.hasTitle ? 'চালু' : 'বন্ধ';
-      titlePill.classList.toggle('on', Boolean(cfg.hasTitle));
-
-      authorPill.textContent = cfg.hasAuthor ? 'চালু' : 'বন্ধ';
-      authorPill.classList.toggle('on', Boolean(cfg.hasAuthor));
-
-      eraPill.textContent = cfg.hasEra ? 'চালু' : 'বন্ধ';
-      eraPill.classList.toggle('on', Boolean(cfg.hasEra));
+      document.getElementById('mainTextLabel').textContent = `📜 মূল ${catName} বা লেখা`;
     }
 
     function toggleCurrentCategoryField(fieldKey) {
       if (!isMember || !currentCategory) return;
+      if (isTopicTreeNode(archiveItems[currentCategory])) {
+        if (!currentSubGroup) {
+          showToast("ধর্ম বা বিষয়ের বাটনে গিয়ে তার '⚙️ ঘর' বাটন চাপুন।", true);
+          return;
+        }
+        if (!currentSubTopic) {
+          const grpNode = archiveItems[currentCategory].children[currentSubGroup];
+          if (grpNode) {
+            grpNode[fieldKey] = !Boolean(grpNode[fieldKey]);
+            const savedOk = saveData();
+            renderCategorySubView();
+            if (savedOk) showToast(`"${currentSubGroup}"-এর ঘর সেটিংস আপডেট হয়েছে।`);
+          }
+          return;
+        }
+        const cfgKey = `${currentCategory}::${currentSubGroup}::${currentSubTopic}`;
+        const leafCfg = getTopicLeafFieldsConfig();
+        const nextVal = !Boolean(leafCfg[fieldKey]);
+        const prevIcon = categoryConfig[cfgKey] && categoryConfig[cfgKey].icon;
+        const nextCfg = { ...leafCfg, [fieldKey]: nextVal, kind: "topic_leaf" };
+        if (prevIcon) nextCfg.icon = prevIcon;
+        categoryConfig[cfgKey] = nextCfg;
+        const savedOk = saveData();
+        renderCategorySubView();
+        if (savedOk) showToast(`"${currentSubTopic}"-এর ঘর সেটিংস আপডেট হয়েছে।`);
+        return;
+      }
+
       const cfg = getCatConfig(currentCategory);
-      cfg[fieldKey] = !cfg[fieldKey];
+      cfg[fieldKey] = !Boolean(cfg[fieldKey]);
       const savedOk = saveData();
       setupCategoryFormFields(currentCategory);
-      updateMemberFieldControlsUI();
-      if (savedOk) showToast("ঘরের সেটিংস পরিবর্তন হয়েছে।");
+      renderCategories();
+      if (savedOk) showToast(`"${currentCategory}" বিভাগের ঘর সেটিংস আপডেট হয়েছে।`);
     }
 
     function openCategory(catName) {
       if (!Object.prototype.hasOwnProperty.call(archiveItems, catName)) return;
-      armPageTransitionGuard();
+      activeView = "category";
+      syncBodyViewClass();
       currentCategory = catName;
       currentSubGroup = "";
       currentSubTopic = "";
       currentPageNum = 1;
-      activeView = "category";
-      syncBodyViewClass();
-      activeDeleteCategory = null;
       activeDeleteSubNode = null;
 
       document.getElementById('mainPage').style.display = 'none';
@@ -6632,62 +6636,412 @@
       document.getElementById('newItemEra').value = '';
       document.getElementById('newItemSource').value = '';
       document.getElementById('newItemNote').value = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('subNodeSearchInput').value = '';
+      toggleSearchClearBtn();
+      toggleSubNodeSearchClearBtn();
       updateCharCounter();
 
-      const searchInput = document.getElementById('searchInput');
-      searchInput.value = '';
-      toggleSearchClearBtn();
-
-      updateMemberFieldControlsUI();
       renderCategorySubView();
       window.scrollTo({ top: 0, behavior: 'instant' });
-      syncSmartScrollIndicator();
+      hideSmartScrollPillNow();
     }
 
-    function triggerSafeHomeNavigation(e) {
-      if (e) {
-        e.preventDefault();
-        e.stopPropagation();
+    function returnToMainPageHome() {
+      if (isPullScrolling) {
+        isPullScrolling = false;
+        activePullPointerId = null;
+        smartScrollWrap.classList.remove('dragging');
+        smartScrollPill.classList.remove('dragging');
       }
+
+      armPageTransitionGuard(GHOST_TAP_GUARD_MS);
       closeAllDropdowns();
-      armPageTransitionGuard();
-      goBack();
-    }
-
-    function goBack() {
-      armPageTransitionGuard();
-      const rootVal = archiveItems[currentCategory];
-      if (activeView === "category" && isTopicTreeNode(rootVal)) {
-        if (currentSubTopic) {
-          currentSubTopic = "";
-          activeDeleteSubNode = null;
-          renderCategorySubView();
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          return;
-        }
-        if (currentSubGroup) {
-          currentSubGroup = "";
-          activeDeleteSubNode = null;
-          renderCategorySubView();
-          window.scrollTo({ top: 0, behavior: 'instant' });
-          return;
-        }
-      }
-
       activeView = "main";
       syncBodyViewClass();
-      activeDeleteCategory = null;
-      activeDeleteSubNode = null;
-      document.getElementById('categoryPage').style.display = 'none';
-      document.getElementById('favouritePage').style.display = 'none';
-      document.getElementById('mainPage').style.display = 'block';
       currentCategory = "";
       currentSubGroup = "";
       currentSubTopic = "";
+      activeDeleteCategory = null;
+      activeDeleteSubNode = null;
+
+      document.getElementById('categoryPage').style.display = 'none';
+      document.getElementById('favouritePage').style.display = 'none';
+      document.getElementById('mainPage').style.display = 'block';
       updateFavouriteBadges();
       renderCategories();
       window.scrollTo({ top: 0, behavior: 'instant' });
+      hideSmartScrollPillNow();
+    }
+
+    function triggerSafeHomeNavigation(event) {
+      if (event) {
+        if (typeof event.preventDefault === 'function') event.preventDefault();
+        if (typeof event.stopPropagation === 'function') event.stopPropagation();
+        if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+      }
+      armPageTransitionGuard(GHOST_TAP_GUARD_MS);
+      returnToMainPageHome();
+    }
+
+    function goBack() {
+      returnToMainPageHome();
+    }
+
+    function openFavouritePage() {
+      armPageTransitionGuard(GHOST_TAP_GUARD_MS);
+      closeAllDropdowns();
+      activeView = "favourite";
+      syncBodyViewClass();
+      favSelectedCategory = "all";
+      favCurrentPageNum = 1;
+
+      document.getElementById('mainPage').style.display = 'none';
+      document.getElementById('categoryPage').style.display = 'none';
+      document.getElementById('favouritePage').style.display = 'block';
+
+      document.getElementById('favSearchInput').value = '';
+      toggleFavSearchClearBtn();
+      updateFavouriteBadges();
+      renderFavouritePage();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      hideSmartScrollPillNow();
+    }
+
+    function collectAllFavouriteEntries() {
+      const results = [];
+
+      const pushFromList = (list, catName, subGroup, subTopic) => {
+        if (!Array.isArray(list)) return;
+        list.forEach((item, idx) => {
+          if (!item || !item.isFavourite) return;
+          results.push({
+            item,
+            category: catName,
+            subGroup,
+            subTopic,
+            displayCategory: getDisplayCategoryLabel(catName, subGroup, subTopic),
+            serialInSource: idx + 1
+          });
+        });
+      };
+
+      for (const [catName, val] of Object.entries(archiveItems)) {
+        if (isTopicTreeNode(val)) {
+          for (const [grpName, grpNode] of Object.entries(val.children)) {
+            if (isTopicTreeNode(grpNode)) {
+              for (const [topicName, leafArr] of Object.entries(grpNode.children)) {
+                pushFromList(leafArr, catName, grpName, topicName);
+              }
+            }
+          }
+        } else {
+          pushFromList(val, catName, "", "");
+        }
+      }
+
+      return results;
+    }
+
+    function updateFavouriteBadges() {
+      const favCount = collectAllFavouriteEntries().length;
+      const bText = toBanglaNumber(favCount);
+
+      const topCountEl = document.getElementById('topFavQuickCount');
+      if (topCountEl) topCountEl.textContent = bText;
+
+      const favTotalBadge = document.getElementById('favPageTotalBadge');
+      if (favTotalBadge) favTotalBadge.textContent = `মোট ${bText} টি প্রিয়`;
+
+      ['menuFavCountPill', 'catMenuFavCountPill'].forEach(id => {
+        const pill = document.getElementById(id);
+        if (pill) pill.textContent = bText;
+      });
+    }
+
+    function toggleFavSearchClearBtn() {
+      const input = document.getElementById('favSearchInput');
+      const btn = document.getElementById('favSearchClearBtn');
+      if (!input || !btn) return;
+      btn.classList.toggle('visible', input.value.length > 0);
+    }
+
+    function handleFavSearchInput() {
+      favCurrentPageNum = 1;
+      toggleFavSearchClearBtn();
+      renderFavouritePage();
+    }
+
+    function clearFavSearch() {
+      const input = document.getElementById('favSearchInput');
+      if (!input) return;
+      input.value = '';
+      favCurrentPageNum = 1;
+      toggleFavSearchClearBtn();
+      renderFavouritePage();
+      input.focus();
+    }
+
+    function renderFavouriteCategoryTabs(allFavs) {
+      const bar = document.getElementById('favCategoryFilterBar');
+      if (!bar) return;
+
+      const countsByCat = {};
+      allFavs.forEach(entry => {
+        countsByCat[entry.category] = (countsByCat[entry.category] || 0) + 1;
+      });
+
+      const availableCats = Object.keys(countsByCat);
+      if (favSelectedCategory !== 'all' && !countsByCat[favSelectedCategory]) {
+        favSelectedCategory = 'all';
+      }
+
+      bar.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'filter-tab-btn fav-tab' + (favSelectedCategory === 'all' ? ' active' : '');
+      allBtn.textContent = `সব বিভাগ (${toBanglaNumber(allFavs.length)})`;
+      allBtn.addEventListener('click', () => {
+        favSelectedCategory = 'all';
+        favCurrentPageNum = 1;
+        renderFavouritePage();
+      });
+      bar.appendChild(allBtn);
+
+      availableCats.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-tab-btn' + (favSelectedCategory === cat ? ' active' : '');
+        btn.textContent = `${cat} (${toBanglaNumber(countsByCat[cat])})`;
+        btn.addEventListener('click', () => {
+          favSelectedCategory = cat;
+          favCurrentPageNum = 1;
+          renderFavouritePage();
+        });
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderFavouritePage() {
+      const allFavs = collectAllFavouriteEntries();
+      renderFavouriteCategoryTabs(allFavs);
+
+      const rawQuery = document.getElementById('favSearchInput').value;
+      const normQuery = normalizeSearchQuery(rawQuery);
+      const compactQuery = compactSearchString(rawQuery);
+
+      let filtered = allFavs.filter(entry => {
+        if (favSelectedCategory !== 'all' && entry.category !== favSelectedCategory) return false;
+        if (!normQuery && !compactQuery) return true;
+        const it = entry.item;
+        const notesStr = Array.isArray(it.notes) ? it.notes.join(' ') : toSafeString(it.notes);
+        const searchable = `${entry.displayCategory} ${it.title || ''} ${it.author || ''} ${it.era || ''} ${it.source || ''} ${it.tag || ''} ${it.text} ${notesStr}`;
+        return normalizeSearchQuery(searchable).includes(normQuery) || compactSearchString(searchable).includes(compactQuery);
+      });
+
+      const totalFiltered = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / ITEMS_PER_PAGE));
+      if (favCurrentPageNum > totalPages) favCurrentPageNum = totalPages;
+      if (favCurrentPageNum < 1) favCurrentPageNum = 1;
+
+      const startIdx = (favCurrentPageNum - 1) * ITEMS_PER_PAGE;
+      const pageEntries = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      const countTextEl = document.getElementById('favResultCountText');
+      const filterSummaryEl = document.getElementById('favFilterSummaryText');
+      if (countTextEl) {
+        countTextEl.innerHTML = (normQuery || compactQuery)
+          ? `অনুসন্ধানে পাওয়া গেছে: <span class="search-count-strong">${escapeHTML(toBanglaNumber(totalFiltered))}</span> টি প্রিয় লেখা`
+          : `মোট প্রিয় লেখা: <span class="search-count-strong">${escapeHTML(toBanglaNumber(totalFiltered))}</span> টি`;
+      }
+      if (filterSummaryEl) {
+        filterSummaryEl.textContent = `বিভাগ: ${favSelectedCategory === 'all' ? 'সব বিভাগ' : favSelectedCategory}`;
+      }
+
+      const listEl = document.getElementById('favPageItemsList');
+      listEl.innerHTML = '';
+
+      if (pageEntries.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">${
+          (normQuery || compactQuery || favSelectedCategory !== 'all')
+            ? 'এই ফিল্টার বা অনুসন্ধানে কোনো প্রিয় লেখা পাওয়া যায়নি।'
+            : 'এখনো কোনো লেখাকে প্রিয় (Favourite) হিসেবে চিহ্নিত করা হয়নি। যেকোনো লেখার কার্ডে ⭐ প্রিয় বাটন চাপুন।'
+        }</div>`;
+        document.getElementById('favPaginationBar').classList.remove('visible');
+        syncSmartScrollIndicator();
+        return;
+      }
+
+      pageEntries.forEach((entry, idxOnPage) => {
+        const { item, category, subGroup, subTopic, displayCategory } = entry;
+        const globalSerial = startIdx + idxOnPage + 1;
+
+        const card = document.createElement('div');
+        card.className = 'item-card';
+
+        const serial = document.createElement('div');
+        serial.className = 'serial-number fav-serial';
+        serial.textContent = toBanglaNumber(globalSerial);
+
+        const content = document.createElement('div');
+        content.className = 'item-content';
+
+        const badgesWrap = document.createElement('div');
+        badgesWrap.className = 'card-top-badges';
+
+        const catBadge = document.createElement('span');
+        catBadge.className = 'tag-badge';
+        catBadge.textContent = `📂 ${displayCategory}`;
+        badgesWrap.appendChild(catBadge);
+
+        if (item.tag) {
+          const tagBadge = document.createElement('span');
+          tagBadge.className = 'tag-badge';
+          tagBadge.textContent = `🏷️ ${item.tag}`;
+          badgesWrap.appendChild(tagBadge);
+        }
+
+        if (item.author) {
+          const authorBadge = document.createElement('span');
+          authorBadge.className = 'author-badge';
+          authorBadge.textContent = `✍️ ${item.author}`;
+          badgesWrap.appendChild(authorBadge);
+        }
+
+        if (item.era) {
+          const eraBadge = document.createElement('span');
+          eraBadge.className = 'era-badge';
+          eraBadge.textContent = `⏳ ${item.era}`;
+          badgesWrap.appendChild(eraBadge);
+        }
+
+        if (item.source) {
+          const sourceBadge = document.createElement('span');
+          sourceBadge.className = 'source-badge';
+          sourceBadge.textContent = `📚 ${item.source}`;
+          badgesWrap.appendChild(sourceBadge);
+        }
+
+        const favTag = document.createElement('span');
+        favTag.className = 'fav-badge';
+        favTag.textContent = '⭐ প্রিয়';
+        badgesWrap.appendChild(favTag);
+
+        content.appendChild(badgesWrap);
+
+        if (item.title) {
+          const titleEl = document.createElement('div');
+          titleEl.className = 'item-title';
+          titleEl.textContent = `📌 ${item.title}`;
+          content.appendChild(titleEl);
+        }
+
+        const textEl = document.createElement('div');
+        textEl.className = 'literature-text';
+        const longItem = isLongLiterature(item.text);
+
+        if (longItem) {
+          textEl.textContent = getFirstTwoLinesExcerpt(item.text);
+          const hintSpan = document.createElement('span');
+          hintSpan.style.display = 'block';
+          hintSpan.style.marginTop = '6px';
+          hintSpan.style.fontSize = '0.82rem';
+          hintSpan.style.fontWeight = '700';
+          hintSpan.style.color = 'var(--primary)';
+          hintSpan.textContent = '📖 বড় লেখা — সম্পূর্ণ পড়তে ক্লিক করুন বা "E-Reader" চাপুন';
+          textEl.appendChild(hintSpan);
+        } else {
+          textEl.textContent = item.text;
+        }
+
+        textEl.addEventListener('click', () => openReaderModal(item.id, category, subGroup, subTopic));
+        content.appendChild(textEl);
+
+        if (Array.isArray(item.notes) && item.notes.length > 0) {
+          const noteBox = document.createElement('div');
+          noteBox.className = 'excerpt-note-box';
+          const lbl = document.createElement('span');
+          lbl.className = 'excerpt-label';
+          lbl.textContent = '📝 ব্যাখ্যা / সংগ্রাহক';
+          noteBox.appendChild(lbl);
+          noteBox.appendChild(document.createTextNode(item.notes.join(' | ')));
+          content.appendChild(noteBox);
+        }
+
+        if (isMember) {
+          content.appendChild(createMemberSubmissionBadge(item.count));
+        }
+
+        const footerActions = document.createElement('div');
+        footerActions.className = 'card-footer-actions';
+
+        const readerBtn = document.createElement('button');
+        readerBtn.type = 'button';
+        readerBtn.className = 'ereader-open-btn';
+        readerBtn.textContent = '📖 E-Reader';
+        readerBtn.addEventListener('click', () => openReaderModal(item.id, category, subGroup, subTopic));
+        footerActions.appendChild(readerBtn);
+
+        const favBtn = document.createElement('button');
+        favBtn.type = 'button';
+        favBtn.className = 'fav-btn active';
+        favBtn.textContent = '★ প্রিয়তে আছে';
+        favBtn.addEventListener('click', () => toggleFavouriteItem(item.id, category, subGroup, subTopic));
+        footerActions.appendChild(favBtn);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = '📋 কপি';
+        copyBtn.addEventListener('click', () => copyItemText(item, copyBtn));
+        footerActions.appendChild(copyBtn);
+
+        if (canManageItem(item)) {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'edit-btn';
+          editBtn.textContent = '✏️ Edit';
+          editBtn.addEventListener('click', () => openEditItemModal(item.id, category, subGroup, subTopic));
+          footerActions.appendChild(editBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'delete-btn';
+          delBtn.textContent = '🗑️ মুছুন';
+          delBtn.addEventListener('click', () => deleteItem(item.id, category, subGroup, subTopic));
+          footerActions.appendChild(delBtn);
+        }
+
+        content.appendChild(footerActions);
+        card.appendChild(serial);
+        card.appendChild(content);
+        listEl.appendChild(card);
+      });
+
+      const pagBar = document.getElementById('favPaginationBar');
+      if (totalFiltered > ITEMS_PER_PAGE) {
+        pagBar.classList.add('visible');
+        document.getElementById('favPaginationInfoText').textContent =
+          `পৃষ্ঠা ${toBanglaNumber(favCurrentPageNum)} / ${toBanglaNumber(totalPages)} (মোট ${toBanglaNumber(totalFiltered)} টি)`;
+        document.getElementById('favPrevPageBtn').disabled = favCurrentPageNum <= 1;
+        document.getElementById('favNextPageBtn').disabled = favCurrentPageNum >= totalPages;
+      } else {
+        pagBar.classList.remove('visible');
+      }
+
       syncSmartScrollIndicator();
+    }
+
+    function changeFavPage(delta) {
+      favCurrentPageNum += delta;
+      renderFavouritePage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateCharCounter() {
+      const len = document.getElementById('newItemText').value.length;
+      document.getElementById('charCounter').textContent = `${toBanglaNumber(len)} টি অক্ষর`;
     }
 
     function normalizeText(str) {
@@ -6696,16 +7050,20 @@
 
     function addItem() {
       const targetList = getActiveItemsList();
-      if (!targetList) return;
+      if (!targetList) {
+        showToast("অনুগ্রহ করে আগে নির্দিষ্ট বিষয়ের ভেতরে প্রবেশ করুন।", true);
+        return;
+      }
 
       const cfg = isTopicTreeNode(archiveItems[currentCategory])
         ? getTopicLeafFieldsConfig()
         : getCatConfig(currentCategory);
-      const title = cfg.hasTitle ? document.getElementById('newItemTitle').value.trim() : "";
-      const author = cfg.hasAuthor ? document.getElementById('newItemAuthor').value.trim() : "";
+
+      const title = cfg.hasTitle ? document.getElementById('newItemTitle').value.trim() : '';
+      const author = cfg.hasAuthor ? document.getElementById('newItemAuthor').value.trim() : '';
+      const era = cfg.hasEra ? document.getElementById('newItemEra').value.trim() : '';
       const tag = document.getElementById('newItemTag').value.trim();
       const text = document.getElementById('newItemText').value.trim();
-      const era = cfg.hasEra ? document.getElementById('newItemEra').value.trim() : "";
       const source = document.getElementById('newItemSource').value.trim();
       const note = document.getElementById('newItemNote').value.trim();
 
@@ -6714,108 +7072,381 @@
         return;
       }
 
-      const commitNewEntry = () => {
-        targetList.unshift({
-          id: generateItemId(),
-          tag,
-          title,
-          author,
-          era,
-          source,
-          text,
-          notes: note ? [note] : [],
-          count: 1,
-          isFavourite: false,
-          ownedByMe: true
-        });
+      const normNewText = normalizeText(text);
+      const existingIndex = targetList.findIndex(item => normalizeText(item.text) === normNewText);
+
+      if (existingIndex !== -1) {
+        const existingItem = targetList[existingIndex];
+        existingItem.count = (Number(existingItem.count) || 1) + 1;
+        if (title && !existingItem.title) existingItem.title = title;
+        if (author && !existingItem.author) existingItem.author = author;
+        if (era && !existingItem.era) existingItem.era = era;
+        if (tag && !existingItem.tag) existingItem.tag = tag;
+        if (source && !existingItem.source) existingItem.source = source;
+        if (!Array.isArray(existingItem.notes)) existingItem.notes = [];
+        if (note && !existingItem.notes.includes(note)) existingItem.notes.push(note);
 
         const savedOk = saveData();
-        document.getElementById('newItemTitle').value = '';
-        document.getElementById('newItemAuthor').value = '';
-        document.getElementById('newItemTag').value = '';
-        document.getElementById('newItemText').value = '';
-        document.getElementById('newItemEra').value = '';
-        document.getElementById('newItemSource').value = '';
-        document.getElementById('newItemNote').value = '';
-        updateCharCounter();
+        clearInputsAfterSave();
         currentPageNum = 1;
-        updateFavouriteBadges();
         renderItems();
-        if (savedOk) showToast("✨ আপনার লেখা সফলভাবে সংরক্ষিত হয়েছে!");
+        if (savedOk) showToast("এই লেখাটি আগে থেকেই সংরক্ষিত আছে — সংরক্ষণ সংখ্যা আপডেট করা হয়েছে!");
+        return;
+      }
+
+      const newItem = {
+        id: generateItemId(),
+        tag,
+        title,
+        author,
+        era,
+        source,
+        text,
+        notes: note ? [note] : [],
+        count: 1,
+        isFavourite: false,
+        ownedByMe: true
       };
 
-      const isLong = isLongLiterature(text);
-      const isDuplicate = targetList.some(item => normalizeText(item.text) === normalizeText(text));
-
-      if (isLong && isDuplicate) {
-        openConfirmModal(
-          "✨ বড় লেখা ও ডুপ্লিকেট সতর্কতা",
-          "এই দীর্ঘ লেখাটি ইতিমধ্যে এই বিভাগে সংরক্ষিত আছে। আপনি কি এটি নতুন করে সংরক্ষণ করতে চান?",
-          commitNewEntry,
-          "হ্যাঁ, সংরক্ষণ করুন"
-        );
-        return;
-      }
-
-      if (isLong) {
-        openConfirmModal(
-          "✨ দীর্ঘ লেখা সংরক্ষণ নিশ্চিতকরণ",
-          "আপনি একটি দীর্ঘ সাহিত্য অংশ সংরক্ষণ করতে যাচ্ছেন। আপনি কি এটি সংরক্ষণ করতে নিশ্চিত?",
-          commitNewEntry,
-          "হ্যাঁ, সংরক্ষণ করুন"
-        );
-        return;
-      }
-
-      if (isDuplicate) {
-        openConfirmModal(
-          "✨ ডুপ্লিকেট সতর্কতা",
-          "একই লেখা এই বিভাগে ইতিমধ্যে আছে। আপনি কি এটি আবার যুক্ত করতে চান?",
-          commitNewEntry,
-          "হ্যাঁ, যুক্ত করুন"
-        );
-        return;
-      }
-
-      commitNewEntry();
+      targetList.unshift(newItem);
+      const savedOk = saveData();
+      clearInputsAfterSave();
+      currentPageNum = 1;
+      renderItems();
+      if (savedOk) showToast("🎉 আপনার সংযোজন সফলভাবে সংরক্ষিত হয়েছে!");
     }
 
-    function copyLiterature(item) {
-      if (!item) return;
-      const parts = [];
-      if (item.title) parts.push(`শিরোনাম: ${item.title}`);
-      if (item.author) parts.push(`লেখক: ${item.author}`);
-      parts.push(item.text);
-      if (item.era) parts.push(`সময়কাল: ${item.era}`);
-      if (item.source) parts.push(`উৎস: ${item.source}`);
-      if (Array.isArray(item.notes) && item.notes.length > 0) {
-        parts.push(item.notes.join('\n'));
-      }
-      const fullText = parts.join('\n\n');
+    function clearInputsAfterSave() {
+      document.getElementById('newItemTitle').value = '';
+      document.getElementById('newItemAuthor').value = '';
+      document.getElementById('newItemTag').value = '';
+      document.getElementById('newItemText').value = '';
+      document.getElementById('newItemEra').value = '';
+      document.getElementById('newItemSource').value = '';
+      document.getElementById('newItemNote').value = '';
+      updateCharCounter();
+    }
 
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(fullText)
-          .then(() => showToast("📋 লেখাটি কপি করা হয়েছে!"))
-          .catch(() => fallbackCopyText(fullText));
+    function findItemById(itemId, catName = currentCategory, subGroup = currentSubGroup, subTopic = currentSubTopic) {
+      if (!catName || !Object.prototype.hasOwnProperty.call(archiveItems, catName)) return null;
+      const rootVal = archiveItems[catName];
+      if (isTopicTreeNode(rootVal)) {
+        if (!subGroup || !subTopic) return null;
+        const grpNode = rootVal.children[subGroup];
+        if (!grpNode || !isTopicTreeNode(grpNode)) return null;
+        const leafArr = grpNode.children[subTopic];
+        if (!Array.isArray(leafArr)) return null;
+        return leafArr.find(it => it && it.id === itemId) || null;
+      }
+      if (!Array.isArray(rootVal)) return null;
+      return rootVal.find(it => it && it.id === itemId) || null;
+    }
+
+    function toggleFavouriteItem(itemId, catName = currentCategory, subGroup = currentSubGroup, subTopic = currentSubTopic) {
+      const targetItem = findItemById(itemId, catName, subGroup, subTopic);
+      if (!targetItem) return;
+
+      const nextFavState = !Boolean(targetItem.isFavourite);
+      targetItem.isFavourite = nextFavState;
+
+      if (nextFavState) localFavIds.add(targetItem.id);
+      else localFavIds.delete(targetItem.id);
+      const favStorageRes = saveLocalFavouriteIds(localFavIds);
+      if (!favStorageRes.ok) notifyStorageError(favStorageRes.errorType);
+
+      updateFavouriteBadges();
+
+      if (activeReaderContext && activeReaderContext.itemId === targetItem.id) {
+        syncReaderFavouriteButton(targetItem);
+      }
+
+      if (activeView === 'favourite') {
+        renderFavouritePage();
+      } else if (activeView === 'category') {
+        renderItems();
+      }
+
+      showToast(nextFavState ? "⭐ প্রিয় তালিকায় যুক্ত হয়েছে" : "☆ প্রিয় তালিকা থেকে সরানো হয়েছে");
+    }
+
+    function syncReaderFavouriteButton(item) {
+      const btn = document.getElementById('readerFavBtn');
+      if (!btn || !item) return;
+      const isFav = Boolean(item.isFavourite);
+      btn.classList.toggle('active', isFav);
+      btn.textContent = isFav ? '★ প্রিয়তে আছে' : '☆ প্রিয়';
+    }
+
+    function buildReaderSequence(itemId, catName, subGroup, subTopic) {
+      if (activeView === 'favourite') {
+        const favEntries = collectAllFavouriteEntries();
+        return favEntries.map(e => ({
+          itemId: e.item.id,
+          category: e.category,
+          subGroup: e.subGroup,
+          subTopic: e.subTopic
+        }));
+      }
+
+      let list = null;
+      if (isTopicTreeNode(archiveItems[catName])) {
+        const grpNode = archiveItems[catName].children[subGroup];
+        list = grpNode && Array.isArray(grpNode.children[subTopic]) ? grpNode.children[subTopic] : [];
       } else {
-        fallbackCopyText(fullText);
+        list = Array.isArray(archiveItems[catName]) ? archiveItems[catName] : [];
       }
+
+      return list.map(it => ({
+        itemId: it.id,
+        category: catName,
+        subGroup,
+        subTopic
+      }));
     }
 
-    function fallbackCopyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast("📋 লেখাটি কপি করা হয়েছে!");
-      } catch (err) {
-        showToast("কপি করা যায়নি", true);
+    function populateReaderModalContent(ctx) {
+      const item = findItemById(ctx.itemId, ctx.category, ctx.subGroup, ctx.subTopic);
+      if (!item) return;
+
+      const fullDisplayCat = getDisplayCategoryLabel(ctx.category, ctx.subGroup, ctx.subTopic);
+      const titleEl = document.getElementById('readerTitle');
+      titleEl.textContent = item.title ? `📌 ${item.title}` : `📜 ${fullDisplayCat}`;
+
+      const badgesEl = document.getElementById('readerBadges');
+      badgesEl.innerHTML = '';
+
+      const catBadge = document.createElement('span');
+      catBadge.className = 'tag-badge';
+      catBadge.textContent = `📂 ${fullDisplayCat}`;
+      badgesEl.appendChild(catBadge);
+
+      if (item.tag) {
+        const tagBadge = document.createElement('span');
+        tagBadge.className = 'tag-badge';
+        tagBadge.textContent = `🏷️ ${item.tag}`;
+        badgesEl.appendChild(tagBadge);
       }
-      document.body.removeChild(ta);
+
+      if (item.author) {
+        const authorBadge = document.createElement('span');
+        authorBadge.className = 'author-badge';
+        authorBadge.textContent = `✍️ ${item.author}`;
+        badgesEl.appendChild(authorBadge);
+      }
+
+      if (item.era) {
+        const eraBadge = document.createElement('span');
+        eraBadge.className = 'era-badge';
+        eraBadge.textContent = `⏳ ${item.era}`;
+        badgesEl.appendChild(eraBadge);
+      }
+
+      const statsEl = document.getElementById('readerReadStats');
+      const charLen = toSafeString(item.text).trim().length;
+      const estMins = Math.max(1, Math.ceil(charLen / 550));
+      if (statsEl) {
+        statsEl.textContent = `${toBanglaNumber(charLen)} অক্ষর • ~${toBanglaNumber(estMins)} মি. পঠন`;
+      }
+
+      const textEl = document.getElementById('readerText');
+      textEl.textContent = item.text;
+
+      const sigEl = document.getElementById('readerAuthorSig');
+      if (sigEl) {
+        if (item.author) {
+          sigEl.textContent = `— ${item.author}`;
+          sigEl.style.display = 'block';
+        } else {
+          sigEl.style.display = 'none';
+          sigEl.textContent = '';
+        }
+      }
+
+      const eraEl = document.getElementById('readerEra');
+      if (item.era) {
+        eraEl.className = 'reader-note-card';
+        eraEl.innerHTML = `<span class="excerpt-label">⏳ সময়কাল</span>${escapeHTML(item.era)}`;
+      } else {
+        eraEl.className = '';
+        eraEl.innerHTML = '';
+      }
+
+      const sourceEl = document.getElementById('readerSource');
+      if (item.source) {
+        sourceEl.className = 'reader-note-card';
+        sourceEl.innerHTML = `<span class="excerpt-label">📚 উৎস / রেফারেন্স</span>${escapeHTML(item.source)}`;
+      } else {
+        sourceEl.className = '';
+        sourceEl.innerHTML = '';
+      }
+
+      const notesEl = document.getElementById('readerNotes');
+      if (Array.isArray(item.notes) && item.notes.length > 0) {
+        notesEl.className = 'reader-note-card';
+        notesEl.innerHTML = `<span class="excerpt-label">📝 অর্থ, ব্যাখ্যা বা সংগ্রাহক</span>${escapeHTML(item.notes.join('\n\n'))}`;
+      } else {
+        notesEl.className = '';
+        notesEl.innerHTML = '';
+      }
+
+      syncReaderFavouriteButton(item);
+
+      const favBtn = document.getElementById('readerFavBtn');
+      favBtn.onclick = () => toggleFavouriteItem(item.id, ctx.category, ctx.subGroup, ctx.subTopic);
+
+      const copyBtn = document.getElementById('readerCopyBtn');
+      copyBtn.onclick = () => copyItemText(item, copyBtn);
+
+      const seq = ctx.sequence || [];
+      const idx = ctx.seqIndex ?? 0;
+      const counterEl = document.getElementById('readerStepCounter');
+      const prevBtn = document.getElementById('readerPrevEntryBtn');
+      const nextBtn = document.getElementById('readerNextEntryBtn');
+
+      if (counterEl) counterEl.textContent = `${toBanglaNumber(Math.min(idx + 1, Math.max(1, seq.length)))} / ${toBanglaNumber(Math.max(1, seq.length))}`;
+      if (prevBtn) prevBtn.disabled = idx <= 0;
+      if (nextBtn) nextBtn.disabled = idx >= seq.length - 1;
+
+      applyReaderFontScaleUI();
+      applyEReaderPaperThemeUI();
+      applyReaderNotesVisibilityUI();
+      applyReaderFocusModeUI();
+      applyReaderToolbarCollapseUI();
+
+      const modalBox = document.getElementById('readerModalBox');
+      if (modalBox) modalBox.scrollTop = 0;
+      updateReaderScrollProgress();
+    }
+
+    function openReaderModal(itemId, catName = currentCategory, subGroup = currentSubGroup, subTopic = currentSubTopic) {
+      const item = findItemById(itemId, catName, subGroup, subTopic);
+      if (!item) return;
+
+      const sequence = buildReaderSequence(itemId, catName, subGroup, subTopic);
+      const foundIdx = sequence.findIndex(s => s.itemId === itemId && s.category === catName && s.subGroup === subGroup && s.subTopic === subTopic);
+
+      activeReaderContext = {
+        itemId,
+        category: catName,
+        subGroup,
+        subTopic,
+        sequence,
+        seqIndex: foundIdx >= 0 ? foundIdx : 0
+      };
+
+      populateReaderModalContent(activeReaderContext);
+      document.getElementById('readerModal').style.display = 'flex';
+    }
+
+    function stepReaderEntry(delta) {
+      if (!activeReaderContext || !Array.isArray(activeReaderContext.sequence)) return;
+      const nextIdx = activeReaderContext.seqIndex + delta;
+      if (nextIdx < 0 || nextIdx >= activeReaderContext.sequence.length) return;
+
+      const target = activeReaderContext.sequence[nextIdx];
+      activeReaderContext = {
+        ...activeReaderContext,
+        itemId: target.itemId,
+        category: target.category,
+        subGroup: target.subGroup,
+        subTopic: target.subTopic,
+        seqIndex: nextIdx
+      };
+      populateReaderModalContent(activeReaderContext);
+    }
+
+    function closeReaderModal() {
+      document.getElementById('readerModal').style.display = 'none';
+      activeReaderContext = null;
+      readerFocusMode = false;
+      applyReaderFocusModeUI();
+    }
+
+    function openEditItemModal(itemId, catName = currentCategory, subGroup = currentSubGroup, subTopic = currentSubTopic) {
+      if (!isMember) return;
+      const item = findItemById(itemId, catName, subGroup, subTopic);
+      if (!item) return;
+
+      editingItemContext = { itemId, category: catName, subGroup, subTopic };
+      const cfg = isTopicTreeNode(archiveItems[catName])
+        ? (() => {
+            const grpNode = archiveItems[catName].children[subGroup];
+            const tCfg = categoryConfig[`${catName}::${subGroup}::${subTopic}`];
+            return {
+              hasTitle: tCfg && typeof tCfg.hasTitle === 'boolean' ? tCfg.hasTitle : (grpNode ? Boolean(grpNode.hasTitle) : true),
+              hasAuthor: tCfg && typeof tCfg.hasAuthor === 'boolean' ? tCfg.hasAuthor : (grpNode ? Boolean(grpNode.hasAuthor) : true),
+              hasEra: tCfg && typeof tCfg.hasEra === 'boolean' ? tCfg.hasEra : (grpNode ? Boolean(grpNode.hasEra) : false)
+            };
+          })()
+        : getCatConfig(catName);
+
+      document.getElementById('editTitleBlock').style.display = (cfg.hasTitle || item.title) ? 'block' : 'none';
+      document.getElementById('editAuthorBlock').style.display = (cfg.hasAuthor || item.author) ? 'block' : 'none';
+      document.getElementById('editEraBlock').style.display = (cfg.hasEra || item.era) ? 'block' : 'none';
+
+      document.getElementById('editItemTitle').value = item.title || '';
+      document.getElementById('editItemAuthor').value = item.author || '';
+      document.getElementById('editItemTag').value = item.tag || '';
+      document.getElementById('editItemText').value = item.text || '';
+      document.getElementById('editItemEra').value = item.era || '';
+      document.getElementById('editItemSource').value = item.source || '';
+      document.getElementById('editItemNote').value = Array.isArray(item.notes) ? item.notes.join(' | ') : toSafeString(item.notes);
+      document.getElementById('editItemCount').value = String(Math.max(1, Math.floor(Number(item.count) || 1)));
+
+      document.getElementById('editItemModal').style.display = 'flex';
+      document.getElementById('editItemText').focus();
+    }
+
+    function closeEditItemModal() {
+      document.getElementById('editItemModal').style.display = 'none';
+      editingItemContext = null;
+    }
+
+    function requestSaveEditedItem() {
+      if (!isMember || !editingItemContext) return;
+      const newText = document.getElementById('editItemText').value.trim();
+      if (!newText) {
+        showToast("মূল লেখা ফাঁকা রাখা যাবে না!", true);
+        return;
+      }
+
+      const ctxSnapshot = { ...editingItemContext };
+      const title = document.getElementById('editItemTitle').value.trim();
+      const author = document.getElementById('editItemAuthor').value.trim();
+      const tag = document.getElementById('editItemTag').value.trim();
+      const era = document.getElementById('editItemEra').value.trim();
+      const source = document.getElementById('editItemSource').value.trim();
+      const note = document.getElementById('editItemNote').value.trim();
+      const rawCount = Math.floor(Number(document.getElementById('editItemCount').value));
+      const count = Number.isFinite(rawCount) && rawCount >= 1 ? rawCount : 1;
+
+      openConfirmModal(
+        "✏️ পরিবর্তন সেভ করবেন?",
+        "আপনি কি এই সংরক্ষিত লেখাটির পরিবর্তনগুলো সেভ করতে চান?",
+        () => {
+          const item = findItemById(ctxSnapshot.itemId, ctxSnapshot.category, ctxSnapshot.subGroup, ctxSnapshot.subTopic);
+          if (!item) return;
+
+          item.title = title;
+          item.author = author;
+          item.tag = tag;
+          item.text = newText;
+          item.era = era;
+          item.source = source;
+          item.notes = note ? [note] : [];
+          item.count = count;
+
+          const savedOk = saveData();
+          closeEditItemModal();
+          updateFavouriteBadges();
+
+          if (activeView === 'favourite') renderFavouritePage();
+          else if (activeView === 'category') renderItems();
+
+          if (savedOk) showToast("✅ সংরক্ষিত লেখাটি সফলভাবে আপডেট হয়েছে!");
+        },
+        "হ্যাঁ, সেভ করুন"
+      );
     }
 
     function toggleSearchClearBtn() {
@@ -6826,8 +7457,8 @@
     }
 
     function handleSearchInput() {
-      toggleSearchClearBtn();
       currentPageNum = 1;
+      toggleSearchClearBtn();
       renderItems();
     }
 
@@ -6835,10 +7466,222 @@
       const input = document.getElementById('searchInput');
       if (!input) return;
       input.value = '';
-      toggleSearchClearBtn();
       currentPageNum = 1;
+      toggleSearchClearBtn();
       renderItems();
       input.focus();
+    }
+
+    function renderItems() {
+      const list = document.getElementById('itemsList');
+      const pagBar = document.getElementById('paginationBar');
+      list.innerHTML = '';
+
+      const sourceList = getActiveItemsList();
+      if (!sourceList) {
+        pagBar.classList.remove('visible');
+        syncSmartScrollIndicator();
+        return;
+      }
+
+      const rawQuery = document.getElementById('searchInput').value;
+      const engQuery = toEnglishNumber(rawQuery).trim();
+      const normQuery = normalizeSearchQuery(rawQuery);
+      const compactQuery = compactSearchString(rawQuery);
+
+      const indexedItems = sourceList.map((item, idx) => ({ item, serial: idx + 1 }));
+
+      let filtered = indexedItems;
+      if (normQuery || compactQuery || engQuery) {
+        filtered = indexedItems.filter(({ item, serial }) => {
+          const serialStr = String(serial);
+          const serialBangla = toBanglaNumber(serialStr);
+          const notesText = Array.isArray(item.notes) ? item.notes.join(' ') : toSafeString(item.notes);
+          const combinedText = `${item.title || ''} ${item.author || ''} ${item.era || ''} ${item.source || ''} ${item.tag || ''} ${item.text} ${notesText}`;
+
+          const serialMatch =
+            (engQuery && serialStr === engQuery) ||
+            (normQuery && serialBangla === normQuery);
+
+          const textMatch =
+            (normQuery && normalizeSearchQuery(combinedText).includes(normQuery)) ||
+            (compactQuery && compactSearchString(combinedText).includes(compactQuery));
+
+          return serialMatch || textMatch;
+        });
+      }
+
+      const totalFiltered = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalFiltered / ITEMS_PER_PAGE));
+      if (currentPageNum > totalPages) currentPageNum = totalPages;
+      if (currentPageNum < 1) currentPageNum = 1;
+
+      const startIdx = (currentPageNum - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      if (pageItems.length === 0) {
+        const subjectLabel = currentSubTopic || currentCategory;
+        list.innerHTML = `<div class="empty-state">${
+          (normQuery || compactQuery || engQuery)
+            ? `"${escapeHTML(rawQuery.trim())}" লিখে কোনো ফলাফল পাওয়া যায়নি।`
+            : `এখনো কোনো ${escapeHTML(subjectLabel)} সংরক্ষিত হয়নি। উপরে প্রথম লেখাটি যুক্ত করুন!`
+        }</div>`;
+        pagBar.classList.remove('visible');
+        syncSmartScrollIndicator();
+        return;
+      }
+
+      pageItems.forEach(({ item, serial }) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+
+        const serialNumber = document.createElement('div');
+        serialNumber.className = 'serial-number';
+        serialNumber.textContent = toBanglaNumber(serial);
+
+        const content = document.createElement('div');
+        content.className = 'item-content';
+
+        const badgesWrap = document.createElement('div');
+        badgesWrap.className = 'card-top-badges';
+
+        if (item.tag) {
+          const tagBadge = document.createElement('span');
+          tagBadge.className = 'tag-badge';
+          tagBadge.textContent = `🏷️ ${item.tag}`;
+          badgesWrap.appendChild(tagBadge);
+        }
+
+        if (item.author) {
+          const authorBadge = document.createElement('span');
+          authorBadge.className = 'author-badge';
+          authorBadge.textContent = `✍️ ${item.author}`;
+          badgesWrap.appendChild(authorBadge);
+        }
+
+        if (item.era) {
+          const eraBadge = document.createElement('span');
+          eraBadge.className = 'era-badge';
+          eraBadge.textContent = `⏳ ${item.era}`;
+          badgesWrap.appendChild(eraBadge);
+        }
+
+        if (item.source) {
+          const sourceBadge = document.createElement('span');
+          sourceBadge.className = 'source-badge';
+          sourceBadge.textContent = `📚 ${item.source}`;
+          badgesWrap.appendChild(sourceBadge);
+        }
+
+        if (item.isFavourite) {
+          const favTag = document.createElement('span');
+          favTag.className = 'fav-badge';
+          favTag.textContent = '⭐ প্রিয়';
+          badgesWrap.appendChild(favTag);
+        }
+
+        if (badgesWrap.childNodes.length > 0) content.appendChild(badgesWrap);
+
+        if (item.title) {
+          const titleEl = document.createElement('div');
+          titleEl.className = 'item-title';
+          titleEl.textContent = `📌 ${item.title}`;
+          content.appendChild(titleEl);
+        }
+
+        const textEl = document.createElement('div');
+        textEl.className = 'literature-text';
+        const longItem = isLongLiterature(item.text);
+
+        if (longItem) {
+          textEl.textContent = getFirstTwoLinesExcerpt(item.text);
+          const hintSpan = document.createElement('span');
+          hintSpan.style.display = 'block';
+          hintSpan.style.marginTop = '6px';
+          hintSpan.style.fontSize = '0.82rem';
+          hintSpan.style.fontWeight = '700';
+          hintSpan.style.color = 'var(--primary)';
+          hintSpan.textContent = '📖 বড় লেখা — সম্পূর্ণ পড়তে ক্লিক করুন বা "E-Reader" চাপুন';
+          textEl.appendChild(hintSpan);
+        } else {
+          textEl.textContent = item.text;
+        }
+
+        textEl.addEventListener('click', () => openReaderModal(item.id));
+        content.appendChild(textEl);
+
+        if (Array.isArray(item.notes) && item.notes.length > 0) {
+          const noteBox = document.createElement('div');
+          noteBox.className = 'excerpt-note-box';
+          const lbl = document.createElement('span');
+          lbl.className = 'excerpt-label';
+          lbl.textContent = '📝 ব্যাখ্যা / সংগ্রাহক';
+          noteBox.appendChild(lbl);
+          noteBox.appendChild(document.createTextNode(item.notes.join(' | ')));
+          content.appendChild(noteBox);
+        }
+
+        if (isMember) {
+          content.appendChild(createMemberSubmissionBadge(item.count));
+        }
+
+        const footerActions = document.createElement('div');
+        footerActions.className = 'card-footer-actions';
+
+        const readerBtn = document.createElement('button');
+        readerBtn.type = 'button';
+        readerBtn.className = 'ereader-open-btn';
+        readerBtn.textContent = '📖 E-Reader';
+        readerBtn.addEventListener('click', () => openReaderModal(item.id));
+        footerActions.appendChild(readerBtn);
+
+        const favBtn = document.createElement('button');
+        favBtn.type = 'button';
+        favBtn.className = 'fav-btn' + (item.isFavourite ? ' active' : '');
+        favBtn.textContent = item.isFavourite ? '★ প্রিয়তে আছে' : '☆ প্রিয়';
+        favBtn.addEventListener('click', () => toggleFavouriteItem(item.id));
+        footerActions.appendChild(favBtn);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = '📋 কপি';
+        copyBtn.addEventListener('click', () => copyItemText(item, copyBtn));
+        footerActions.appendChild(copyBtn);
+
+        if (canManageItem(item)) {
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'edit-btn';
+          editBtn.textContent = '✏️ Edit';
+          editBtn.addEventListener('click', () => openEditItemModal(item.id));
+          footerActions.appendChild(editBtn);
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'delete-btn';
+          delBtn.textContent = '🗑️ মুছুন';
+          delBtn.addEventListener('click', () => deleteItem(item.id));
+          footerActions.appendChild(delBtn);
+        }
+
+        content.appendChild(footerActions);
+        card.appendChild(serialNumber);
+        card.appendChild(content);
+        list.appendChild(card);
+      });
+
+      if (totalFiltered > ITEMS_PER_PAGE) {
+        pagBar.classList.add('visible');
+        document.getElementById('paginationInfoText').textContent =
+          `পৃষ্ঠা ${toBanglaNumber(currentPageNum)} / ${toBanglaNumber(totalPages)} (মোট ${toBanglaNumber(totalFiltered)} টি)`;
+        document.getElementById('prevPageBtn').disabled = currentPageNum <= 1;
+        document.getElementById('nextPageBtn').disabled = currentPageNum >= totalPages;
+      } else {
+        pagBar.classList.remove('visible');
+      }
+
+      syncSmartScrollIndicator();
     }
 
     function changePage(delta) {
@@ -6847,448 +7690,105 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function buildEntryCardElement(entry, displaySerialNumber, customCatLabel = null, isFavView = false, readerContextEntries = null, readerContextPos = null) {
-      const { item, originalIndex, list } = entry;
-      const canManage = canManageItem(item);
-      const isLong = isLongLiterature(item.text);
-
-      const card = document.createElement('div');
-      card.className = 'item-card';
-
-      const serialDiv = document.createElement('div');
-      serialDiv.className = 'serial-number' + (isFavView ? ' fav-serial' : '');
-      serialDiv.textContent = toBanglaNumber(displaySerialNumber);
-
-      const contentDiv = document.createElement('div');
-      contentDiv.className = 'item-content';
-
-      const badgesRow = document.createElement('div');
-      badgesRow.className = 'card-top-badges';
-
-      if (isFavView && customCatLabel) {
-        const catBadge = document.createElement('span');
-        catBadge.className = 'tag-badge';
-        catBadge.textContent = `📚 ${customCatLabel}`;
-        badgesRow.appendChild(catBadge);
-      }
-      if (item.isFavourite) {
-        const favBadge = document.createElement('span');
-        favBadge.className = 'fav-badge';
-        favBadge.textContent = '⭐ প্রিয়';
-        badgesRow.appendChild(favBadge);
-      }
-      if (item.tag) {
-        const tagSpan = document.createElement('span');
-        tagSpan.className = 'tag-badge';
-        tagSpan.textContent = `🏷️ ${item.tag}`;
-        badgesRow.appendChild(tagSpan);
-      }
-      if (item.author) {
-        const authorSpan = document.createElement('span');
-        authorSpan.className = 'author-badge';
-        authorSpan.textContent = `✍️ ${item.author}`;
-        badgesRow.appendChild(authorSpan);
-      }
-      if (item.era) {
-        const eraSpan = document.createElement('span');
-        eraSpan.className = 'era-badge';
-        eraSpan.textContent = `⏳ ${item.era}`;
-        badgesRow.appendChild(eraSpan);
-      }
-      if (item.source) {
-        const sourceSpan = document.createElement('span');
-        sourceSpan.className = 'source-badge';
-        sourceSpan.textContent = `📖 উৎস: ${item.source}`;
-        badgesRow.appendChild(sourceSpan);
-      }
-      if (badgesRow.childNodes.length > 0) contentDiv.appendChild(badgesRow);
-
-      if (item.title) {
-        const titleEl = document.createElement('div');
-        titleEl.className = 'item-title';
-        titleEl.textContent = item.title;
-        contentDiv.appendChild(titleEl);
-      }
-
-      const openThisInReader = () => {
-        openReaderModal(item, originalIndex, list, readerContextEntries, readerContextPos);
-      };
-
-      const textEl = document.createElement('div');
-      textEl.className = 'literature-text';
-      textEl.title = 'বড় করে E-Reader পাতায় পড়তে ক্লিক করুন';
-      if (isLong) {
-        textEl.textContent = getFirstTwoLinesExcerpt(item.text);
-        const hintSpan = document.createElement('span');
-        hintSpan.style.display = 'block';
-        hintSpan.style.marginTop = '6px';
-        hintSpan.style.fontSize = '0.8rem';
-        hintSpan.style.fontWeight = '700';
-        hintSpan.style.color = 'var(--primary)';
-        hintSpan.textContent = '📖 পুরো লেখাটি E-Reader পাতায় পড়তে ক্লিক করুন →';
-        textEl.appendChild(hintSpan);
-      } else {
-        textEl.textContent = item.text;
-      }
-      textEl.addEventListener('click', openThisInReader);
-      contentDiv.appendChild(textEl);
-
-      if (Array.isArray(item.notes) && item.notes.length > 0) {
-        const noteBox = document.createElement('div');
-        noteBox.className = 'excerpt-note-box';
-        const noteLabel = document.createElement('span');
-        noteLabel.className = 'excerpt-label';
-        noteLabel.textContent = '📝 ব্যাখ্যা / টীকা / সংগ্রাহক';
-        noteBox.appendChild(noteLabel);
-        noteBox.appendChild(document.createTextNode(item.notes.join('\n')));
-        contentDiv.appendChild(noteBox);
-      }
-
-      if (isMember) {
-        const statsBadge = document.createElement('div');
-        statsBadge.className = 'member-stats-badge';
-        const countVal = Number.isFinite(Number(item.count)) ? Number(item.count) : 1;
-        statsBadge.textContent = `👤 সংরক্ষণকারীর সংখ্যা: ${toBanglaNumber(countVal)} জন`;
-        contentDiv.appendChild(statsBadge);
-      }
-
-      const actionsRow = document.createElement('div');
-      actionsRow.className = 'card-footer-actions';
-
-      if (isLong) {
-        const readerBtn = document.createElement('button');
-        readerBtn.type = 'button';
-        readerBtn.className = 'ereader-open-btn';
-        readerBtn.textContent = '📖 E-Reader-এ পড়ুন';
-        readerBtn.addEventListener('click', openThisInReader);
-        actionsRow.appendChild(readerBtn);
-      }
-
-      const favBtn = document.createElement('button');
-      favBtn.type = 'button';
-      favBtn.className = 'fav-btn' + (item.isFavourite ? ' active' : '');
-      favBtn.textContent = item.isFavourite ? '⭐ প্রিয়' : '☆ প্রিয়';
-      favBtn.title = item.isFavourite ? 'প্রিয় তালিকা থেকে সরান' : 'প্রিয় তালিকায় রাখুন';
-      favBtn.addEventListener('click', () => toggleFavourite(originalIndex, list));
-      actionsRow.appendChild(favBtn);
-
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'copy-btn';
-      copyBtn.textContent = '📋 কপি';
-      copyBtn.addEventListener('click', () => copyLiterature(item));
-      actionsRow.appendChild(copyBtn);
-
-      if (canManage) {
-        const editBtn = document.createElement('button');
-        editBtn.type = 'button';
-        editBtn.className = 'edit-btn';
-        editBtn.textContent = '✏️ এডিট';
-        editBtn.addEventListener('click', () => openEditItemModal(originalIndex, list, customCatLabel));
-        actionsRow.appendChild(editBtn);
-
-        const delBtn = document.createElement('button');
-        delBtn.type = 'button';
-        delBtn.className = 'delete-btn';
-        delBtn.textContent = '🗑️ মুছুন';
-        delBtn.addEventListener('click', () => deleteItem(originalIndex, list));
-        actionsRow.appendChild(delBtn);
-      }
-
-      contentDiv.appendChild(actionsRow);
-      card.appendChild(serialDiv);
-      card.appendChild(contentDiv);
-      return card;
-    }
-
-    function renderFavouritePage() {
-      const filterBar = document.getElementById('favCategoryFilterBar');
-      const listContainer = document.getElementById('favPageItemsList');
-      const paginationBar = document.getElementById('favPaginationBar');
-      const resultCountEl = document.getElementById('favResultCountText');
-      const filterSummaryEl = document.getElementById('favFilterSummaryText');
-
-      const allFavEntries = collectAllEntriesWithMeta().filter(e => Boolean(e.item.isFavourite));
-      updateFavouriteBadges();
-
-      const catCounts = {};
-      allFavEntries.forEach(e => {
-        catCounts[e.categoryName] = (catCounts[e.categoryName] || 0) + 1;
-      });
-
-      if (favSelectedCategory !== 'all' && !catCounts[favSelectedCategory]) {
-        favSelectedCategory = 'all';
-      }
-
-      filterBar.innerHTML = '';
-      const allBtn = document.createElement('button');
-      allBtn.type = 'button';
-      allBtn.className = 'filter-tab-btn fav-tab' + (favSelectedCategory === 'all' ? ' active' : '');
-      allBtn.textContent = `সব বিভাগ (${toBanglaNumber(allFavEntries.length)})`;
-      allBtn.addEventListener('click', () => selectFavCategoryFilter('all'));
-      filterBar.appendChild(allBtn);
-
-      Object.keys(catCounts).forEach(catName => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'filter-tab-btn fav-tab' + (favSelectedCategory === catName ? ' active' : '');
-        btn.textContent = `${catName} (${toBanglaNumber(catCounts[catName])})`;
-        btn.addEventListener('click', () => selectFavCategoryFilter(catName));
-        filterBar.appendChild(btn);
-      });
-
-      const rawQuery = document.getElementById('favSearchInput') ? document.getElementById('favSearchInput').value : '';
-      const normQuery = normalizeSearchQuery(rawQuery);
-      const compactQuery = compactSearchString(rawQuery);
-
-      const filtered = allFavEntries.filter(entry => {
-        if (favSelectedCategory !== 'all' && entry.categoryName !== favSelectedCategory) return false;
-        if (!normQuery && !compactQuery) return true;
-        const it = entry.item;
-        const notesStr = Array.isArray(it.notes) ? it.notes.join(' ') : '';
-        const haystack = `${entry.categoryName} ${it.title || ''} ${it.author || ''} ${it.tag || ''} ${it.era || ''} ${it.source || ''} ${it.text || ''} ${notesStr}`;
-        return normalizeSearchQuery(haystack).includes(normQuery) || compactSearchString(haystack).includes(compactSearchString(rawQuery));
-      });
-
-      resultCountEl.innerHTML = `দেখানো হচ্ছে: <span class="search-count-strong">${escapeHTML(toBanglaNumber(filtered.length))}</span> টি প্রিয় লেখা`;
-      filterSummaryEl.textContent = `বিভাগ: ${favSelectedCategory === 'all' ? 'সব বিভাগ' : favSelectedCategory}`;
-
-      listContainer.innerHTML = '';
-
-      if (filtered.length === 0) {
-        paginationBar.classList.remove('visible');
-        listContainer.innerHTML = allFavEntries.length === 0
-          ? `<div class="empty-state">⭐ এখনো কোনো লেখাকে প্রিয় (Favourite) হিসেবে চিহ্নিত করা হয়নি। যেকোনো লেখার নিচে <strong>☆ প্রিয়</strong> বাটনে চাপ দিয়ে প্রিয় তালিকায় যুক্ত করুন।</div>`
-          : `<div class="empty-state">এই ফিল্টার বা খোঁজার সাথে মিলে এমন কোনো প্রিয় লেখা পাওয়া যায়নি।</div>`;
-        syncSmartScrollIndicator();
-        return;
-      }
-
-      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
-      if (favCurrentPageNum > totalPages) favCurrentPageNum = totalPages;
-      if (favCurrentPageNum < 1) favCurrentPageNum = 1;
-
-      const startIdx = (favCurrentPageNum - 1) * ITEMS_PER_PAGE;
-      const pageEntries = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
-
-      pageEntries.forEach((entry, idxInPage) => {
-        const displaySerial = startIdx + idxInPage + 1;
-        const card = buildEntryCardElement(entry, displaySerial, entry.categoryName, true, filtered, startIdx + idxInPage);
-        listContainer.appendChild(card);
-      });
-
-      if (totalPages > 1) {
-        paginationBar.classList.add('visible');
-        document.getElementById('favPaginationInfoText').textContent =
-          `পৃষ্ঠা ${toBanglaNumber(favCurrentPageNum)} / ${toBanglaNumber(totalPages)} (মোট ${toBanglaNumber(filtered.length)} টি প্রিয়)`;
-        document.getElementById('favPrevPageBtn').disabled = favCurrentPageNum <= 1;
-        document.getElementById('favNextPageBtn').disabled = favCurrentPageNum >= totalPages;
-      } else {
-        paginationBar.classList.remove('visible');
-      }
-
-      syncSmartScrollIndicator();
-    }
-
-    function renderItems() {
-      const list = getActiveItemsList();
-      const container = document.getElementById('itemsList');
-      const paginationBar = document.getElementById('paginationBar');
-      container.innerHTML = '';
-
-      if (!Array.isArray(list)) {
-        paginationBar.classList.remove('visible');
-        syncSmartScrollIndicator();
-        return;
-      }
-
-      const rawQuery = document.getElementById('searchInput').value;
-      const normQuery = normalizeSearchQuery(rawQuery);
-      const compactQuery = compactSearchString(rawQuery);
-      const engQuery = toEnglishNumber(normQuery).trim();
-
-      const indexedEntries = list.map((item, idx) => ({
-        item,
-        originalIndex: idx,
-        list,
-        categoryName: getDisplayCategoryLabel()
-      }));
-
-      const filteredEntries = indexedEntries.filter(({ item, originalIndex }) => {
-        if (!normQuery && !compactQuery) return true;
-        const serialEng = String(originalIndex + 1);
-        const serialBn = toBanglaNumber(serialEng);
-        const notesStr = Array.isArray(item.notes) ? item.notes.join(' ') : '';
-        const haystack = `${serialEng} ${serialBn} ${item.title || ''} ${item.author || ''} ${item.tag || ''} ${item.era || ''} ${item.source || ''} ${item.text || ''} ${notesStr}`;
-        return (
-          (engQuery && (serialEng === engQuery || serialBn === normQuery)) ||
-          normalizeSearchQuery(haystack).includes(normQuery) ||
-          compactSearchString(haystack).includes(compactQuery)
-        );
-      });
-
-      if (filteredEntries.length === 0) {
-        paginationBar.classList.remove('visible');
-        container.innerHTML = list.length === 0
-          ? `<div class="empty-state">এই বিভাগে এখনো কিছু সংরক্ষিত হয়নি। উপরের ফর্ম থেকে প্রথম লেখাটি যুক্ত করুন!</div>`
-          : `<div class="empty-state">"${escapeHTML(rawQuery)}" এর সাথে মিলে এমন কোনো লেখা পাওয়া যায়নি।</div>`;
-        syncSmartScrollIndicator();
-        return;
-      }
-
-      const totalPages = Math.max(1, Math.ceil(filteredEntries.length / ITEMS_PER_PAGE));
-      if (currentPageNum > totalPages) currentPageNum = totalPages;
-      if (currentPageNum < 1) currentPageNum = 1;
-
-      const startIdx = (currentPageNum - 1) * ITEMS_PER_PAGE;
-      const pageEntries = filteredEntries.slice(startIdx, startIdx + ITEMS_PER_PAGE);
-
-      pageEntries.forEach((entry, idxInPage) => {
-        const displaySerial = startIdx + idxInPage + 1;
-        const card = buildEntryCardElement(entry, displaySerial, null, false, filteredEntries, startIdx + idxInPage);
-        container.appendChild(card);
-      });
-
-      if (totalPages > 1) {
-        paginationBar.classList.add('visible');
-        document.getElementById('paginationInfoText').textContent =
-          `পৃষ্ঠা ${toBanglaNumber(currentPageNum)} / ${toBanglaNumber(totalPages)} (মোট ${toBanglaNumber(filteredEntries.length)} টি)`;
-        document.getElementById('prevPageBtn').disabled = currentPageNum <= 1;
-        document.getElementById('nextPageBtn').disabled = currentPageNum >= totalPages;
-      } else {
-        paginationBar.classList.remove('visible');
-      }
-
-      syncSmartScrollIndicator();
-    }
-
-    function deleteItem(originalIndex, customList = null) {
-      const targetList = customList || getActiveItemsList();
-      if (!targetList || !targetList[originalIndex]) return;
-      const targetItem = targetList[originalIndex];
-
-      if (!canManageItem(targetItem)) {
-        showToast("শুধুমাত্র Member লেখা মুছতে পারবেন।", true);
-        return;
-      }
+    function deleteItem(itemId, catName = currentCategory, subGroup = currentSubGroup, subTopic = currentSubTopic) {
+      if (!isMember) return;
+      const targetItem = findItemById(itemId, catName, subGroup, subTopic);
+      if (!targetItem) return;
 
       openConfirmModal(
-        "🗑️ লেখা মুছে ফেলুন",
+        "🗑️ লেখাটি মুছে ফেলুন",
         "আপনি কি এই সংরক্ষিত লেখাটি স্থায়ীভাবে মুছে ফেলতে চান?",
         () => {
-          targetList.splice(originalIndex, 1);
-          const savedOk = saveData();
-          updateFavouriteBadges();
-          if (activeView === 'favourite') {
-            renderFavouritePage();
+          let list = null;
+          if (isTopicTreeNode(archiveItems[catName])) {
+            const grpNode = archiveItems[catName].children[subGroup];
+            list = grpNode && Array.isArray(grpNode.children[subTopic]) ? grpNode.children[subTopic] : null;
           } else {
-            renderItems();
+            list = Array.isArray(archiveItems[catName]) ? archiveItems[catName] : null;
           }
+          if (!list) return;
+          const idx = list.findIndex(it => it && it.id === itemId);
+          if (idx === -1) return;
+
+          const removed = list[idx];
+          if (removed && removed.id && localFavIds.has(removed.id)) {
+            localFavIds.delete(removed.id);
+            saveLocalFavouriteIds(localFavIds);
+          }
+
+          list.splice(idx, 1);
+          updateFavouriteBadges();
+          const savedOk = saveData();
+
+          if (activeView === 'favourite') renderFavouritePage();
+          else if (activeView === 'category') renderItems();
+
           if (savedOk) showToast("লেখাটি মুছে ফেলা হয়েছে।", true);
         },
         "হ্যাঁ, মুছুন"
       );
     }
 
-    function handleMemberClick() {
-      if (isMember) {
-        isMember = false;
-        activeDeleteCategory = null;
-        activeDeleteSubNode = null;
-        applyMemberModeUI();
-        if (activeView === "category") {
-          updateMemberFieldControlsUI();
-          renderCategorySubView();
-        } else if (activeView === "favourite") {
-          renderFavouritePage();
-        } else {
-          renderCategories();
-        }
-        showToast("Member মোড লক করা হয়েছে।");
+    function copyItemText(item, btnElement) {
+      let fullText = item.text;
+      if (item.title) fullText = `${item.title}\n\n${fullText}`;
+      if (item.author) fullText += `\n— ${item.author}`;
+      if (item.era) fullText += `\nসময়কাল: ${item.era}`;
+      if (item.source) fullText += `\nউৎস: ${item.source}`;
+      if (Array.isArray(item.notes) && item.notes.length > 0) fullText += `\n(${item.notes.join(' | ')})`;
+
+      const onCopied = () => {
+        if (!btnElement) return;
+        const orig = btnElement.textContent;
+        btnElement.textContent = '✅ কপি হয়েছে';
+        setTimeout(() => { btnElement.textContent = orig; }, 1400);
+        showToast("📋 লেখাটি কপি করা হয়েছে!");
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(onCopied).catch(() => fallbackCopy(fullText, onCopied));
       } else {
-        openModal();
+        fallbackCopy(fullText, onCopied);
       }
     }
 
-    function openModal() {
-      const input = document.getElementById('accessCodeInput');
-      input.type = 'password';
-      input.value = '';
-      document.getElementById('togglePasswordBtn').textContent = '👁️ Show';
-      document.getElementById('loginError').style.display = 'none';
-      document.getElementById('loginModal').style.display = 'flex';
-      input.focus();
-    }
-
-    function closeModal() {
-      document.getElementById('loginModal').style.display = 'none';
-      document.getElementById('accessCodeInput').value = '';
-      document.getElementById('loginError').style.display = 'none';
-    }
-
-    function verifyMemberCode() {
-      const code = document.getElementById('accessCodeInput').value.trim();
-      if (code === SECRET_MEMBER_CODE) {
-        isMember = true;
-        closeModal();
-        applyMemberModeUI();
-        if (activeView === "category") {
-          updateMemberFieldControlsUI();
-          renderCategorySubView();
-        } else if (activeView === "favourite") {
-          renderFavouritePage();
-        } else {
-          renderCategories();
-        }
-        showToast("🔓 Member মোড চালু হয়েছে! সব সংরক্ষিত লেখা এডিট ও ডিলিট করতে পারবেন।");
-      } else {
-        document.getElementById('loginError').style.display = 'block';
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (cb) cb();
+      } catch (err) {
+        showToast("কপি করা সম্ভব হয়নি।", true);
       }
+      document.body.removeChild(ta);
     }
 
-    function applyMemberModeUI() {
-      const toggleBtn = document.getElementById('memberToggleBtn');
-      const addCatBox = document.getElementById('addCategoryBox');
-      const hint = document.getElementById('memberDeleteHint');
-
-      if (isMember) {
-        toggleBtn.textContent = "🔓 Member (Exit)";
-        toggleBtn.classList.add('active');
-        addCatBox.style.display = 'block';
-        hint.style.display = 'block';
-      } else {
-        toggleBtn.textContent = "🔒 Member Access";
-        toggleBtn.classList.remove('active');
-        addCatBox.style.display = 'none';
-        hint.style.display = 'none';
-      }
-
-      ['memberMenuText', 'catMemberMenuText', 'favMemberMenuText'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = isMember ? '🔓 Member মোড থেকে বের হন' : '🔑 Member Access';
-      });
-
-      applyCategoryCountVisibilityUI();
-      applyBackupVisibilityUI();
-    }
-
+    syncBodyViewClass();
     applyThemeUI();
-    applyReaderFontUI();
-    applyEReaderThemeUI();
-    applyMemberModeUI();
+    updateMemberUI();
     updateFavouriteBadges();
     renderCategories();
+    updateCharCounter();
+    applyReaderFontScaleUI();
+    applyEReaderPaperThemeUI();
+    applyReaderNotesVisibilityUI();
+    applyReaderFocusModeUI();
+    applyReaderToolbarCollapseUI();
+    syncSmartScrollIndicator();
 
     if (initialState.storageUnavailable) {
-      showToast("⚠️ ব্রাউজারের স্টোরেজ ব্যবহার করা যাচ্ছে না; ডেটা সাময়িকভাবে মেমোরিতে চলবে।", true);
+      showToast("⚠️ ব্রাউজারের Local Storage অ্যাক্সেস করা যাচ্ছে না; ডেটা অস্থায়ীভাবে মেমোরিতে থাকবে।", true);
     } else if (initialState.hadCorruptData) {
-      showToast("⚠️ কিছু ক্ষতিগ্রস্ত বা অসম্পূর্ণ ডেটা নিরাপদে বাদ দেওয়া হয়েছে।", true);
+      showToast("⚠️ পুরোনো বা ক্ষতিগ্রস্ত ডেটার কিছু অংশ নিরাপদে বাদ দেওয়া হয়েছে।", true);
     }
 
-    if (sbClient) {
-      syncFromSupabaseOnStartup();
-      subscribeToSupabaseRealtime();
-    }
+    syncFromSupabaseOnStartup();
+    subscribeToSupabaseRealtime();
   </script>
 </body>
   </html>
